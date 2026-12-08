@@ -18,7 +18,10 @@
     },
     "shipment-report-generator": {
       "root": "network",
-      "path": "Material\\Mat_Internal\\Reporting Husna\\1. Logbook Material Master\\Shipment_Report_Generator_Auto.xlsm"
+      "path": "Material\\Mat_Internal\\Reporting Husna\\1. Logbook Material Master",
+      "locations": [
+        "Material\\Mat_Internal\\Reporting Husna\\1. Logbook Material Master"
+      ]
     },
     "master-data-generator": {
       "root": "network",

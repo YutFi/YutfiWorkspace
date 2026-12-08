@@ -95,7 +95,10 @@ export const projects: Project[] = [
     icon: "truck",
     status: "Ongoing",
     root: "network",
-    path: "Projects\\Shipment_Report_Generator_Auto.xlsm",
+    path: "Projects\\Logbook_Material_Master",
+    locations: [
+      { label: "Macros", file: "Shipment_Report_Generator_Auto", path: "Projects\\Logbook_Material_Master" },
+    ],
   },
   {
     id: "master-data-generator",
