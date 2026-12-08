@@ -5,15 +5,9 @@ import {
   ChartColumn, Users, Truck, Database, Monitor, Plane, PackageX, Presentation,
   Copy, Check, CircleCheck, ExternalLink, ChevronDown, type LucideIcon,
 } from "lucide-react";
-import type { IconName, ProjectStatus, ResolvedProject } from "@/lib/projects";
+import type { IconName, ResolvedProject } from "@/lib/projects";
+import StatusBadge from "./StatusBadge";
 
-const statusStyle: Record<ProjectStatus, string> = {
-  Ongoing: "bg-sky-soft text-navy-700",
-  Completed: "bg-emerald-50 text-emerald-700",
-  "Completed but open for issue": "bg-teal-50 text-teal-700",
-  "Still in review": "bg-amber-50 text-amber-700",
-  "Needs review": "bg-orange-50 text-orange-700",
-};
 
 const icons: Record<IconName, LucideIcon> = {
   chart: ChartColumn, users: Users, truck: Truck, database: Database,
@@ -75,13 +69,7 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
         <span className="card-icon flex h-11 w-11 items-center justify-center rounded-lg bg-sky-soft text-navy-800 group-hover:bg-navy-900 group-hover:text-sky-accent">
           <Icon className="h-5 w-5" aria-hidden />
         </span>
-        {project.status && (
-          <span
-            className={`rounded-full px-2.5 py-1 text-right text-xs font-medium leading-tight ${statusStyle[project.status]}`}
-          >
-            {project.status}
-          </span>
-        )}
+        {project.status && <StatusBadge status={project.status} />}
       </div>
 
       {/* Collapsed essentials: fixed heights keep every card the same size */}
@@ -121,6 +109,18 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
       >
         <div className="min-h-0 overflow-hidden">
           <div className="pt-5">
+            {project.before && project.now && (
+              <dl className="mb-4 space-y-2 rounded-lg bg-sky-soft/70 p-3 text-sm">
+                <div>
+                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Before</dt>
+                  <dd className="text-ink/80">{project.before}</dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-sky-700">Now</dt>
+                  <dd className="font-medium text-navy-900">{project.now}</dd>
+                </div>
+              </dl>
+            )}
             <p className="text-sm leading-relaxed text-ink/75">{project.description}</p>
 
             <ul className="hl mt-4 space-y-1.5">

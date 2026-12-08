@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
+import Journey from "@/components/Journey";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
 import { getProjects } from "@/lib/projects";
@@ -24,6 +25,7 @@ export default function Home() {
       <main>
         <Hero stats={stats} />
         <Projects projects={projects} />
+        <Journey projects={projects} />
         <About />
       </main>
       <Footer />

@@ -4,6 +4,7 @@ import { site } from "@/lib/config";
 const links = [
   { href: "#home", label: "Home" },
   { href: "#projects", label: "Projects" },
+  { href: "#journey", label: "Journey" },
   { href: "#about", label: "About" },
 ];
 

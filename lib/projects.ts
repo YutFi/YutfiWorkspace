@@ -26,6 +26,11 @@ export interface Project {
   tech: string[];
   icon: IconName;
   status?: ProjectStatus;
+  /** Start date only (no finish dates). `order` sorts the timeline. */
+  started?: { label: string; order: number };
+  /** One-line problem and result, shown in the expanded card and the timeline. */
+  before?: string;
+  now?: string;
   /** Optional web links shown as buttons next to Copy path. */
   links?: { label: string; url: string }[];
   root: RootKey;
@@ -42,6 +47,9 @@ export const projects: Project[] = [
     id: "spare-parts-analytics",
     title: "Spare Parts Analytics (SPA) Dashboard",
     category: "Power BI · Analytics",
+    started: { label: "7 Sep 2026", order: 1 },
+    before: "Spare-part shortages were tracked in a slow, multi-team Excel process.",
+    now: "One daily-refreshed dashboard shows what is missing and what to buy.",
     summary: "Power BI dashboard showing procurement which spare parts are short.",
     description:
       "Replaces a slow, multi-team Excel routine for tracking aircraft spare-part shortages. Daily SAP MRP exports are prepared by a macro, loaded with Power Query into a DAX model and published with scheduled refresh, so procurement can see what is missing and what needs buying.",
@@ -70,6 +78,9 @@ export const projects: Project[] = [
     id: "skill-matrix",
     title: "Skill Matrix",
     category: "Power BI · Workforce",
+    started: { label: "~24 Sep 2026", order: 2 },
+    before: "Skill scores lived on printed forms, hard to compare across processes.",
+    now: "Scores roll up into process maturity, weak skills and who needs supervision.",
     summary: "Process maturity, skill gaps and supervision needs in Excel and Power BI.",
     description:
       "Turns the printed skill-matrix forms into a scored Excel workbook and a Power BI report that answers three questions: how mature is each process, which skills have the fewest competent people, and who needs supervision. It covers the HEX, ACM and Valve areas.",
@@ -96,6 +107,9 @@ export const projects: Project[] = [
     id: "shipment-report-generator",
     title: "Shipment Report Generator",
     category: "Excel Automation",
+    started: { label: "Early Oct 2026", order: 3 },
+    before: "Three SAP exports were opened and cross-checked by hand every day.",
+    now: "One click builds the daily shipment working file.",
     summary: "One-click macro that builds the daily shipment report from SAP exports.",
     description:
       "Replaces a daily routine of opening three SAP exports one by one and cross-referencing them by hand. One click builds the working file of the daily shipment report from the latest billing, delivery and previous-day report, carrying yesterday's ETA forward.",
@@ -117,6 +131,9 @@ export const projects: Project[] = [
     id: "master-data-generator",
     title: "Master Data Generator",
     category: "Excel Automation",
+    started: { label: "15 Oct 2026", order: 4 },
+    before: "Up to nine daily source files had to be combined by hand.",
+    now: "One dated Master Data workbook is generated in three steps.",
     summary: "Merges up to nine daily source files into one dated Master Data workbook.",
     description:
       "Merges up to nine daily source workbooks into one dated Master Data file, with a row per material and a detailed sheet behind it. Built for planners who do not use macros, and tuned to stay fast on a network share.",
@@ -138,6 +155,9 @@ export const projects: Project[] = [
     id: "ops-cell-board",
     title: "Operations Cell Board Macros",
     category: "Shopfloor Display",
+    started: { label: "21 Oct 2026", order: 5 },
+    before: "Shopfloor boards needed manual updates to show current numbers.",
+    now: "Excel edits publish straight to each cell's TV.",
     summary: "Excel-driven dashboards and slides published live to the shopfloor TVs.",
     description:
       "One Excel control workbook publishes live dashboards, loop slides and a skill matrix to three shopfloor TVs, one each for HEX, ACM and Valve. The manager edits Excel files and the boards update from them, with no manual web work.",
@@ -165,6 +185,9 @@ export const projects: Project[] = [
     id: "a380-kit-tracker",
     title: "A380 Kit Tracker",
     category: "Planning Tracker",
+    started: { label: "~5 Nov 2026", order: 6 },
+    before: "Each kit part was looked up by hand in the daily Master Data file.",
+    now: "A macro fills the RH, LH and supporting-part tables in one run.",
     summary: "Excel tracker for A380 kit parts, filled by macro from the daily Master Data.",
     description:
       "An Excel tracker for A380 kit parts, split into the right-hand kit, the left-hand kit and the other parts that support them. A macro fills it from the daily Master Data workbooks, and the standard work is documented for the team.",
@@ -184,6 +207,9 @@ export const projects: Project[] = [
     id: "short-shipment-tracker",
     title: "Short Shipment Tracker",
     category: "Reporting",
+    started: { label: "~11 Nov 2026", order: 7 },
+    before: "Short shipments were hard to see, yet they blocked invoicing.",
+    now: "KPIs, aging and a one-page PDF come from one button press.",
     summary: "Turns short-shipment data into KPIs, aging charts and a one-page PDF.",
     description:
       "When received quantities fall short of what was ordered, invoicing is blocked until the missing items arrive. Paste or type the data, press one button, and the tool builds KPIs, aging tables and charts, then exports a one-page PDF for the manager.",

@@ -15,9 +15,11 @@ export default function Projects({ projects }: { projects: ResolvedProject[] }) 
         </Reveal>
         <div className="mt-10 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 3) * 110} >
-              <ProjectCard project={p} />
-            </Reveal>
+            <div key={p.id} id={p.id} className="scroll-mt-24">
+              <Reveal delay={(i % 3) * 110}>
+                <ProjectCard project={p} />
+              </Reveal>
+            </div>
           ))}
         </div>
       </div>
