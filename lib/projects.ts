@@ -8,113 +8,155 @@ export type IconName =
 export interface Project {
   id: string;
   title: string;
+  /** Short label shown above the title, e.g. "Power BI · Analytics". */
+  category: string;
   description: string;
+  /** Three short "what it does" points. */
+  highlights: string[];
   tech: string[];
   icon: IconName;
   status?: "Completed" | "Ongoing";
   root: RootKey;
-  /** Path relative to the root. Use "\" separators. */
+  /** Path relative to the root. Use "\\" separators. */
   path: string;
-  kind: "folder" | "file";
 }
 
-// Titles/descriptions come from the Drive "Summary Project Logs".
-// The paths below are generic placeholders: real ones go in data/paths.local.json.
+// Titles and descriptions are summarised from the Drive "Summary Project Logs".
+// No internal figures or names are included. Real paths live in data/paths.local.json.
 export const projects: Project[] = [
   {
     id: "spare-parts-analytics",
     title: "Spare Parts Analytics (SPA) Dashboard",
+    category: "Power BI · Analytics",
     description:
-      "Power BI dashboard that turns daily SAP MRP exports into a live view of spare-part shortages, with snapshot history for the procurement team.",
-    tech: ["Power BI", "Power Query", "SAP MRP"],
+      "Replaces a slow, multi-team Excel routine for tracking aircraft spare-part shortages. Daily SAP MRP exports are prepared by a macro, loaded with Power Query into a DAX model and published with scheduled refresh, so procurement can see what is missing and what needs buying.",
+    highlights: [
+      "Live view plus historical snapshot browsing",
+      "Shortage rules refined with the senior material planner",
+      "Order tracking and drill-through by LRU",
+    ],
+    tech: ["Power BI", "Power Query", "DAX", "Excel VBA", "SAP MRP"],
     icon: "chart",
     status: "Ongoing",
     root: "onedrive",
     path: "Spare_Parts_Analytics",
-    kind: "folder",
   },
   {
     id: "skill-matrix",
     title: "Skill Matrix",
+    category: "Power BI · Workforce",
     description:
-      "Excel scoring workbook plus Power BI overview showing process maturity (HEX, ACM, Valve), weakest skills and who needs supervision.",
-    tech: ["Excel", "Power BI"],
+      "Turns the printed skill-matrix forms into a scored Excel workbook and a Power BI report that answers three questions: how mature is each process, which skills have the fewest competent people, and who needs supervision. It covers the HEX, ACM and Valve areas.",
+    highlights: [
+      "Excel input form with VBA buttons",
+      "Radar charts per team and per person",
+      "Skill detail page to see who is competent",
+    ],
+    tech: ["Excel VBA", "Power Query", "DAX", "Deneb (Vega)", "Power BI"],
     icon: "users",
     status: "Ongoing",
     root: "network",
     path: "Projects\\Skill_Matrix",
-    kind: "folder",
   },
   {
     id: "shipment-report-generator",
     title: "Shipment Report Generator",
+    category: "Excel Automation",
     description:
-      "One-click VBA macro that builds the daily shipment report from SAP billing, delivery and previous-report exports, replacing manual cross-checking.",
+      "Replaces a daily routine of opening three SAP exports one by one and cross-referencing them by hand. One click builds the working file of the daily shipment report from the latest billing, delivery and previous-day report, carrying yesterday's ETA forward.",
+    highlights: [
+      "Detects each file type from its name and ticks the newest",
+      "Pulls ETA history from the previous report",
+      "Modern buttons with a one-click Run all",
+    ],
     tech: ["Excel VBA", "SAP exports"],
     icon: "truck",
     status: "Ongoing",
     root: "network",
     path: "Projects\\Shipment_Report_Generator_Auto.xlsm",
-    kind: "file",
   },
   {
     id: "master-data-generator",
     title: "Master Data Generator",
+    category: "Excel Automation",
     description:
-      "VBA macro that merges up to nine daily source files into a single daily Master Data workbook for materials planners.",
+      "Merges up to nine daily source workbooks into one dated Master Data file, with a row per material and a detailed sheet behind it. Built for planners who do not use macros, and tuned to stay fast on a network share.",
+    highlights: [
+      "Three-step flow: add folder, generate, download",
+      "Edit Work sheet and tick-boxes for non-technical users",
+      "Feeds other trackers such as the A380 Kit Tracker",
+    ],
     tech: ["Excel VBA"],
     icon: "database",
     status: "Ongoing",
     root: "network",
     path: "Projects\\Master_Data_Generator.xlsm",
-    kind: "file",
   },
   {
     id: "ops-cell-board",
     title: "Operations Cell Board Macros",
+    category: "Shopfloor Display",
     description:
-      "Excel-driven dashboards, slides and skill matrix published to the shopfloor TVs for the HEX, ACM and Valve cells.",
-    tech: ["Excel VBA", "HTML"],
+      "One Excel control workbook publishes live dashboards, loop slides and a skill matrix to three shopfloor TVs, one each for HEX, ACM and Valve. The manager edits Excel files and the boards update from them, with no manual web work.",
+    highlights: [
+      "A control sheet picks what each TV shows",
+      "Own colour theme and page per process",
+      "Run log to catch and trace errors",
+    ],
+    tech: ["Excel VBA", "HTML", "PowerPoint"],
     icon: "monitor",
     status: "Ongoing",
     root: "network",
     path: "Projects\\OpsCellBoardMacros_kit",
-    kind: "folder",
   },
   {
     id: "a380-kit-tracker",
     title: "A380 Kit Tracker",
+    category: "Planning Tracker",
     description:
-      "Excel tracker for A380 kit parts, filled by a macro from the daily Master Data workbooks.",
+      "An Excel tracker for A380 kit parts, split into the right-hand kit, the left-hand kit and the other parts that support them. A macro fills it from the daily Master Data workbooks, and the standard work is documented for the team.",
+    highlights: [
+      "Three groups tracked in one workbook",
+      "Filled by macro from daily Master Data",
+      "Standard work written down for handover",
+    ],
     tech: ["Excel VBA"],
     icon: "plane",
     status: "Ongoing",
     root: "network",
     path: "Projects\\A380_Kit_Tracker.xlsm",
-    kind: "file",
   },
   {
     id: "short-shipment-tracker",
     title: "Short Shipment Tracker",
+    category: "Reporting",
     description:
-      "Excel VBA tool that turns short-shipment data into a KPI, aging and chart report exported as a one-page PDF for the manager.",
+      "When received quantities fall short of what was ordered, invoicing is blocked until the missing items arrive. Paste or type the data, press one button, and the tool builds KPIs, aging tables and charts, then exports a one-page PDF for the manager.",
+    highlights: [
+      "Aging view of items still not received",
+      "A4 portrait PDF export in one click",
+      "Colours and formatting stay editable",
+    ],
     tech: ["Excel VBA"],
     icon: "package",
     status: "Ongoing",
     root: "network",
     path: "Projects\\Short_Shipment_Report.xlsm",
-    kind: "file",
   },
   {
     id: "shopfloor-layout",
     title: "Shopfloor Layout: Valve & ACM",
+    category: "Presentation",
     description:
-      "Latest shopfloor layout presentation for the Valve and ACM process areas.",
+      "The latest layout presentation for the Valve and ACM process areas, kept alongside the Operations Cell Board material it supports.",
+    highlights: [
+      "Valve and ACM areas on one deck",
+      "Companion to the shopfloor boards",
+    ],
     tech: ["PowerPoint"],
     icon: "presentation",
     root: "network",
     path: "Projects\\Shopfloor_Latest_Layout_Valve_ACM.pptx",
-    kind: "file",
   },
 ];
 

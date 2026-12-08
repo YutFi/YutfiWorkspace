@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   ChartColumn, Users, Truck, Database, Monitor, Plane, PackageX, Presentation,
-  Copy, Check, type LucideIcon,
+  Copy, Check, CircleCheck, type LucideIcon,
 } from "lucide-react";
 import type { IconName, ResolvedProject } from "@/lib/projects";
 
@@ -12,7 +12,7 @@ const icons: Record<IconName, LucideIcon> = {
   monitor: Monitor, plane: Plane, package: PackageX, presentation: Presentation,
 };
 
-export default function ProjectCard({ project, index }: { project: ResolvedProject; index: number }) {
+export default function ProjectCard({ project }: { project: ResolvedProject }) {
   const [copied, setCopied] = useState(false);
   const Icon = icons[project.icon];
 
@@ -33,12 +33,11 @@ export default function ProjectCard({ project, index }: { project: ResolvedProje
   }
 
   return (
-    <article
-      className="fade-up group flex flex-col rounded-xl border border-navy-900/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-sky-accent hover:shadow-lg"
-      style={{ animationDelay: `${Math.min(index, 8) * 70}ms` }}
-    >
+    <article className="project-card group relative flex h-full flex-col overflow-hidden rounded-xl border border-navy-900/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-sky-accent hover:shadow-xl">
+      <span className="card-accent" aria-hidden />
+
       <div className="flex items-start justify-between gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-sky-soft text-navy-800 transition-colors group-hover:bg-navy-900 group-hover:text-sky-accent">
+        <span className="card-icon flex h-11 w-11 items-center justify-center rounded-lg bg-sky-soft text-navy-800 group-hover:bg-navy-900 group-hover:text-sky-accent">
           <Icon className="h-5 w-5" aria-hidden />
         </span>
         {project.status && (
@@ -52,8 +51,20 @@ export default function ProjectCard({ project, index }: { project: ResolvedProje
         )}
       </div>
 
-      <h3 className="mt-4 text-lg font-semibold text-navy-900">{project.title}</h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/75">{project.description}</p>
+      <p className="mt-4 text-xs font-medium uppercase tracking-wider text-sky-600">{project.category}</p>
+      <h3 className="mt-1 text-lg font-semibold text-navy-900">{project.title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-ink/75">{project.description}</p>
+
+      <ul className="hl mt-4 space-y-1.5">
+        {project.highlights.map((h) => (
+          <li key={h} className="flex items-start gap-2 text-sm text-ink/80">
+            <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-sky-accent" aria-hidden />
+            {h}
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex-1" />
 
       {project.tech.length > 0 && (
         <ul className="mt-4 flex flex-wrap gap-1.5">
@@ -63,16 +74,20 @@ export default function ProjectCard({ project, index }: { project: ResolvedProje
         </ul>
       )}
 
-      <p className="mt-4 break-all rounded bg-slate-50 px-2 py-1.5 font-mono text-[11px] text-slate-500" title="Folder path">
+      <p className="mt-4 break-all rounded bg-slate-50 px-2 py-1.5 font-mono text-[11px] text-slate-500" title="File path">
         {project.fullPath}
       </p>
 
       <button
         type="button"
         onClick={copyPath}
-        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-700"
+        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-navy-700 active:scale-[0.98]"
       >
-        {copied ? <Check className="h-4 w-4 text-sky-accent" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+        {copied ? (
+          <Check key="c" className="pop h-4 w-4 text-sky-accent" aria-hidden />
+        ) : (
+          <Copy key="n" className="h-4 w-4" aria-hidden />
+        )}
         {copied ? "Copied!" : "Copy path"}
       </button>
 
