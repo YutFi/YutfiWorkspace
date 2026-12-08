@@ -1,0 +1,16 @@
+{
+  "roots": {
+    "network": "S:",
+    "onedrive": "C:\\Users\\E40138585\\OneDrive - RTX"
+  },
+  "projects": {
+    "spare-parts-analytics": { "root": "onedrive", "path": "Spare_Parts_Analytics" },
+    "skill-matrix": { "root": "network", "path": "ACE\\005. CORE BOARD\\2026\\Operation Cell Board\\10_Skill Matrix" },
+    "shipment-report-generator": { "root": "network", "path": "Material\\Mat_Internal\\Reporting Husna\\1. Logbook Material Master\\Shipment_Report_Generator_Auto.xlsm" },
+    "master-data-generator": { "root": "network", "path": "Material\\Mat_Internal\\Reporting Husna\\1. Logbook Material Master\\Master Data Generator (Latest 13-11-2026).xlsm" },
+    "ops-cell-board": { "root": "network", "path": "ACE\\005. CORE BOARD\\2026\\Operation Cell Board\\OpsCellBoardMacros_kit" },
+    "a380-kit-tracker": { "root": "network", "path": "Material\\Mat_Internal\\Reporting Husna\\3. Planning\\2026\\A380_Kit_Tracker.xlsm" },
+    "short-shipment-tracker": { "root": "network", "path": "Material\\Discrepancy\\9. Short Shipment Tracker\\Short Shipment Report (13-11-26).xlsm" },
+    "shopfloor-layout": { "root": "network", "path": "ACE\\005. CORE BOARD\\2026\\Operation Cell Board\\Shopfloor_Latest_Layout_Valve_ACM.pptx" }
+  }
+}

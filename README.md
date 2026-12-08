@@ -13,17 +13,16 @@ npm run dev      # http://localhost:3000
 npm run build    # static site in ./out
 ```
 
-Every push to `main` redeploys via `.github/workflows/pages.yml`. The public site shows placeholder paths; real paths only appear in a local build.
+Every push to `main` redeploys via `.github/workflows/pages.yml`. The real folder paths are in `data/paths.local.json` and are published with the site.
 
 ## Edit projects
 
 Edit `lib/projects.ts` (title, description, tech, status, path). Root folders are in `lib/config.ts`.
 
-## Real folder paths (kept out of git)
+## Folder paths
 
-The committed paths are placeholders. Put your real ones in `data/paths.local.json`
-(git-ignored, see `data/paths.local.example.json`) and rebuild. Set `roots.network` to your
-company UNC path (`\\SERVER\SHARE`) or a mapped drive such as `S:`.
+Real paths live in `data/paths.local.json` (see `data/paths.local.example.json` for the shape) and override the placeholders in `lib/projects.ts`.
+Set `roots.network` to a UNC path (`\\SERVER\SHARE`) or a mapped drive such as `S:`.
 
 ## Open Project Files on Windows
 
