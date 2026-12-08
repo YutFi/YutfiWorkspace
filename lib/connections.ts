@@ -18,6 +18,7 @@ export const chains: { title: string; steps: Step[] }[] = [
     title: "Master data to kit tracking",
     steps: [
       { label: "Daily source files" },
+      { label: "Shipment Report Generator", projectId: "shipment-report-generator" },
       { label: "Master Data Generator", projectId: "master-data-generator" },
       { label: "A380 Kit Tracker", projectId: "a380-kit-tracker" },
     ],
