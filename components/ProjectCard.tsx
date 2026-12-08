@@ -110,7 +110,7 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
               <p className="mt-2 break-all rounded bg-slate-50 px-2 py-1.5 font-mono text-[11px] text-slate-500">
                 {loc.fullPath}
               </p>
-              <CopyPath path={loc.fullPath} label={`Copy ${loc.label.toLowerCase()} path`} />
+              <CopyPath path={loc.fullPath} label="Copy path" />
             </div>
           ))}
         </div>
