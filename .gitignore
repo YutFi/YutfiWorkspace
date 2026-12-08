@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+# Real folder paths stay on your machine, never in the repo
+data/paths.local.json

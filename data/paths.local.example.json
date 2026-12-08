@@ -1,0 +1,9 @@
+{
+  "roots": {
+    "network": "\\\\YOUR-SERVER\\YOUR-SHARE",
+    "onedrive": "C:\\Users\\YOUR-WINDOWS-USER\\OneDrive - YOUR-COMPANY"
+  },
+  "projects": {
+    "skill-matrix": { "root": "network", "path": "Real\\Folder\\Under\\Share" }
+  }
+}
