@@ -13,9 +13,9 @@ export default function Projects({ projects }: { projects: ResolvedProject[] }) 
             Completed and ongoing work, each with a short note on what it does and where its files are stored.
           </p>
         </Reveal>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 3) * 110} className="h-full">
+            <Reveal key={p.id} delay={(i % 3) * 110} >
               <ProjectCard project={p} />
             </Reveal>
           ))}

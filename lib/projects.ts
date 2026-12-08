@@ -10,6 +10,9 @@ export interface Project {
   title: string;
   /** Short label shown above the title, e.g. "Power BI · Analytics". */
   category: string;
+  /** One short sentence shown on the collapsed card. */
+  summary: string;
+  /** Full description, shown when the card is expanded. */
   description: string;
   /** Three short "what it does" points. */
   highlights: string[];
@@ -32,6 +35,7 @@ export const projects: Project[] = [
     id: "spare-parts-analytics",
     title: "Spare Parts Analytics (SPA) Dashboard",
     category: "Power BI · Analytics",
+    summary: "Power BI dashboard showing procurement which spare parts are short.",
     description:
       "Replaces a slow, multi-team Excel routine for tracking aircraft spare-part shortages. Daily SAP MRP exports are prepared by a macro, loaded with Power Query into a DAX model and published with scheduled refresh, so procurement can see what is missing and what needs buying.",
     highlights: [
@@ -59,6 +63,7 @@ export const projects: Project[] = [
     id: "skill-matrix",
     title: "Skill Matrix",
     category: "Power BI · Workforce",
+    summary: "Process maturity, skill gaps and supervision needs in Excel and Power BI.",
     description:
       "Turns the printed skill-matrix forms into a scored Excel workbook and a Power BI report that answers three questions: how mature is each process, which skills have the fewest competent people, and who needs supervision. It covers the HEX, ACM and Valve areas.",
     highlights: [
@@ -84,6 +89,7 @@ export const projects: Project[] = [
     id: "shipment-report-generator",
     title: "Shipment Report Generator",
     category: "Excel Automation",
+    summary: "One-click macro that builds the daily shipment report from SAP exports.",
     description:
       "Replaces a daily routine of opening three SAP exports one by one and cross-referencing them by hand. One click builds the working file of the daily shipment report from the latest billing, delivery and previous-day report, carrying yesterday's ETA forward.",
     highlights: [
@@ -104,6 +110,7 @@ export const projects: Project[] = [
     id: "master-data-generator",
     title: "Master Data Generator",
     category: "Excel Automation",
+    summary: "Merges up to nine daily source files into one dated Master Data workbook.",
     description:
       "Merges up to nine daily source workbooks into one dated Master Data file, with a row per material and a detailed sheet behind it. Built for planners who do not use macros, and tuned to stay fast on a network share.",
     highlights: [
@@ -124,6 +131,7 @@ export const projects: Project[] = [
     id: "ops-cell-board",
     title: "Operations Cell Board Macros",
     category: "Shopfloor Display",
+    summary: "Excel-driven dashboards and slides published live to the shopfloor TVs.",
     description:
       "One Excel control workbook publishes live dashboards, loop slides and a skill matrix to three shopfloor TVs, one each for HEX, ACM and Valve. The manager edits Excel files and the boards update from them, with no manual web work.",
     highlights: [
@@ -150,6 +158,7 @@ export const projects: Project[] = [
     id: "a380-kit-tracker",
     title: "A380 Kit Tracker",
     category: "Planning Tracker",
+    summary: "Excel tracker for A380 kit parts, filled by macro from the daily Master Data.",
     description:
       "An Excel tracker for A380 kit parts, split into the right-hand kit, the left-hand kit and the other parts that support them. A macro fills it from the daily Master Data workbooks, and the standard work is documented for the team.",
     highlights: [
@@ -168,6 +177,7 @@ export const projects: Project[] = [
     id: "short-shipment-tracker",
     title: "Short Shipment Tracker",
     category: "Reporting",
+    summary: "Turns short-shipment data into KPIs, aging charts and a one-page PDF.",
     description:
       "When received quantities fall short of what was ordered, invoicing is blocked until the missing items arrive. Paste or type the data, press one button, and the tool builds KPIs, aging tables and charts, then exports a one-page PDF for the manager.",
     highlights: [
@@ -186,6 +196,7 @@ export const projects: Project[] = [
     id: "shopfloor-layout",
     title: "Shopfloor Layout: Valve & ACM",
     category: "Presentation",
+    summary: "Latest layout presentation for the Valve and ACM process areas.",
     description:
       "The latest layout presentation for the Valve and ACM process areas, kept alongside the Operations Cell Board material it supports.",
     highlights: [

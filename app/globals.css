@@ -102,6 +102,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal-left { opacity: 1; transform: none; transition: none; }
   .title-bar { width: 3rem; transition: none; }
+  .details-panel { transition: none !important; }
   .orb-a, .orb-b, .grid-drift, .flight-path, .plane, .text-shimmer, .bob, .pop { animation: none; }
   .plane { display: none; }
   .text-shimmer { color: #fff; background: none; }
