@@ -5,7 +5,15 @@ import {
   ChartColumn, Users, Truck, Database, Monitor, Plane, PackageX, Presentation,
   Copy, Check, CircleCheck, ExternalLink, ChevronDown, type LucideIcon,
 } from "lucide-react";
-import type { IconName, ResolvedProject } from "@/lib/projects";
+import type { IconName, ProjectStatus, ResolvedProject } from "@/lib/projects";
+
+const statusStyle: Record<ProjectStatus, string> = {
+  Ongoing: "bg-sky-soft text-navy-700",
+  Completed: "bg-emerald-50 text-emerald-700",
+  "Completed but open for issue": "bg-teal-50 text-teal-700",
+  "Still in review": "bg-amber-50 text-amber-700",
+  "Needs review": "bg-orange-50 text-orange-700",
+};
 
 const icons: Record<IconName, LucideIcon> = {
   chart: ChartColumn, users: Users, truck: Truck, database: Database,
@@ -69,9 +77,7 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
         </span>
         {project.status && (
           <span
-            className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-              project.status === "Completed" ? "bg-emerald-50 text-emerald-700" : "bg-sky-soft text-navy-700"
-            }`}
+            className={`rounded-full px-2.5 py-1 text-right text-xs font-medium leading-tight ${statusStyle[project.status]}`}
           >
             {project.status}
           </span>

@@ -11,6 +11,7 @@ export default function Home() {
   const tools = new Set(projects.flatMap((p) => p.tech));
   const stats = [
     { label: "Projects", value: projects.length },
+    { label: "Completed", value: projects.filter((p) => p.status?.startsWith("Completed")).length },
     { label: "Process areas", value: 3 },
     { label: "Tools & technologies", value: tools.size },
   ];

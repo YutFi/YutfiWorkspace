@@ -5,6 +5,13 @@ import { roots as defaultRoots, type RootKey } from "./config";
 export type IconName =
   | "chart" | "users" | "truck" | "database" | "monitor" | "plane" | "package" | "presentation";
 
+export type ProjectStatus =
+  | "Ongoing"
+  | "Completed"
+  | "Completed but open for issue"
+  | "Still in review"
+  | "Needs review";
+
 export interface Project {
   id: string;
   title: string;
@@ -18,7 +25,7 @@ export interface Project {
   highlights: string[];
   tech: string[];
   icon: IconName;
-  status?: "Completed" | "Ongoing";
+  status?: ProjectStatus;
   /** Optional web links shown as buttons next to Copy path. */
   links?: { label: string; url: string }[];
   root: RootKey;
@@ -45,7 +52,6 @@ export const projects: Project[] = [
     ],
     tech: ["Power BI", "Power Query", "DAX", "Excel VBA", "SAP MRP"],
     icon: "chart",
-    status: "Ongoing",
     links: [
       {
         label: "Data capture folder",
@@ -56,6 +62,7 @@ export const projects: Project[] = [
         url: "https://app.high.powerbigov.us/groups/d6fea8e4-4daa-4150-bd97-068c8ef4bb59/reports/e6ca6a77-5708-4172-a4d3-e3b8dda28e4f/a7f4af6f4bd5558ae745?ctid=7a18110d-ef9b-4274-acef-e62ab0fe28ed&experience=power-bi",
       },
     ],
+    status: "Ongoing",
     root: "onedrive",
     path: "Spare_Parts_Analytics",
   },
@@ -73,7 +80,7 @@ export const projects: Project[] = [
     ],
     tech: ["Excel VBA", "Power Query", "DAX", "Deneb (Vega)", "Power BI"],
     icon: "users",
-    status: "Ongoing",
+    status: "Completed",
     root: "network",
     path: "Projects\\Skill_Matrix",
     locations: [
@@ -99,7 +106,7 @@ export const projects: Project[] = [
     ],
     tech: ["Excel VBA", "SAP exports"],
     icon: "truck",
-    status: "Ongoing",
+    status: "Completed but open for issue",
     root: "network",
     path: "Projects\\Logbook_Material_Master",
     locations: [
@@ -120,7 +127,7 @@ export const projects: Project[] = [
     ],
     tech: ["Excel VBA"],
     icon: "database",
-    status: "Ongoing",
+    status: "Completed but open for issue",
     root: "network",
     path: "Projects\\Logbook_Material_Master",
     locations: [
@@ -141,7 +148,7 @@ export const projects: Project[] = [
     ],
     tech: ["Excel VBA", "HTML", "PowerPoint"],
     icon: "monitor",
-    status: "Ongoing",
+    status: "Completed",
     root: "network",
     path: "Projects\\OpsCellBoardMacros_kit",
     locations: [
@@ -168,7 +175,7 @@ export const projects: Project[] = [
     ],
     tech: ["Excel VBA"],
     icon: "plane",
-    status: "Ongoing",
+    status: "Completed",
     root: "network",
     path: "Projects\\Planning_2026",
     locations: [{ label: "Macros", file: "A380_Kit_Tracker", path: "Projects\\Planning_2026" }],
@@ -187,7 +194,7 @@ export const projects: Project[] = [
     ],
     tech: ["Excel VBA"],
     icon: "package",
-    status: "Ongoing",
+    status: "Still in review",
     root: "network",
     path: "Projects\\Short_Shipment_Tracker",
     locations: [{ label: "Macros", file: "Short Shipment Report (13-11-26)", path: "Projects\\Short_Shipment_Tracker" }],
@@ -196,15 +203,17 @@ export const projects: Project[] = [
     id: "shopfloor-layout",
     title: "Shopfloor Layout: Valve & ACM",
     category: "Presentation",
-    summary: "Latest layout presentation for the Valve and ACM process areas.",
+    summary: "Valve and ACM layouts are in. The HEX layout is not complete yet.",
     description:
-      "The latest layout presentation for the Valve and ACM process areas, kept alongside the Operations Cell Board material it supports.",
+      "The latest shopfloor layout presentation, kept alongside the Operations Cell Board material it supports. The Valve and ACM areas are in; the HEX layout is not complete yet and the deck still needs review.",
     highlights: [
       "Valve and ACM areas on one deck",
-      "Companion to the shopfloor boards",
+      "HEX layout still to be completed",
+      "Still needs review before it is final",
     ],
     tech: ["PowerPoint"],
     icon: "presentation",
+    status: "Needs review",
     root: "network",
     path: "Projects",
     locations: [{ label: "PowerPoint", file: "Shopfloor_Latest_Layout_Valve_ACM", path: "Projects" }],
