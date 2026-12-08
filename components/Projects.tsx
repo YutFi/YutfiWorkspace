@@ -1,5 +1,5 @@
 import type { ResolvedProject } from "@/lib/projects";
-import ProjectCard from "./ProjectCard";
+import ProjectsGrid from "./ProjectsGrid";
 import Reveal from "./Reveal";
 
 export default function Projects({ projects }: { projects: ResolvedProject[] }) {
@@ -13,15 +13,7 @@ export default function Projects({ projects }: { projects: ResolvedProject[] }) 
             Completed and ongoing work, each with a short note on what it does and where its files are stored.
           </p>
         </Reveal>
-        <div className="mt-10 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => (
-            <div key={p.id} id={p.id} className="scroll-mt-24">
-              <Reveal delay={(i % 3) * 110}>
-                <ProjectCard project={p} />
-              </Reveal>
-            </div>
-          ))}
-        </div>
+        <ProjectsGrid projects={projects} />
       </div>
     </section>
   );

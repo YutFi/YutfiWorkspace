@@ -2,6 +2,8 @@ import type { ResolvedProject } from "@/lib/projects";
 import Reveal from "./Reveal";
 import Timeline from "./Timeline";
 import Connections from "./Connections";
+import Skills from "./Skills";
+import Lessons from "./Lessons";
 
 export default function Journey({ projects }: { projects: ResolvedProject[] }) {
   return (
@@ -15,6 +17,8 @@ export default function Journey({ projects }: { projects: ResolvedProject[] }) {
           <Timeline projects={projects} />
           <Connections projects={projects} />
         </div>
+        <div className="mt-16"><Skills projects={projects} /></div>
+        <div className="mt-16"><Lessons /></div>
       </div>
     </section>
   );

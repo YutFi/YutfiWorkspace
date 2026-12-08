@@ -4,6 +4,7 @@ import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Journey from "@/components/Journey";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 import ScrollProgress from "@/components/ScrollProgress";
 import { getProjects } from "@/lib/projects";
 
@@ -29,6 +30,7 @@ export default function Home() {
         <About />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

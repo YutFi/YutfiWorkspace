@@ -1,6 +1,7 @@
 import { ArrowDown, Plane } from "lucide-react";
 import CountUp from "./CountUp";
 import HudReadout from "./HudReadout";
+import TypedHeadline from "./TypedHeadline";
 import HeroSlideshow from "./HeroSlideshow";
 import { heroImages } from "@/lib/heroImages";
 
@@ -102,7 +103,7 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
       <div className="relative mx-auto max-w-6xl px-5 py-24 sm:py-32">
         <p className="fade-up text-sm font-medium uppercase tracking-[0.2em] text-sky-accent">YutfiWorkspace</p>
         <h1 className="fade-up mt-4 text-4xl font-semibold tracking-tight sm:text-6xl [animation-delay:100ms]">
-          <span className="text-shimmer">My Project Workspace</span>
+          <span className="text-shimmer"><TypedHeadline text="My Project Workspace" /></span>
         </h1>
         <p className="fade-up mt-5 max-w-2xl text-lg text-white/75 [animation-delay:200ms]">
           A collection of my projects, development work and technical explorations.

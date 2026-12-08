@@ -205,3 +205,63 @@ section[id] { scroll-margin-top: 4.5rem; }
   .timeline-item { opacity: 1; transform: none; transition: none; }
   .flow-arrow { animation: none; }
 }
+
+/* ---------- filter chips ---------- */
+.filter-chip {
+  border: 1px solid rgba(10, 31, 68, 0.18); background: #fff; color: var(--color-navy-800);
+  border-radius: 9999px; padding: 0.35rem 0.85rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.25rem;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.filter-chip:hover { border-color: var(--color-sky-accent); transform: translateY(-1px); }
+.filter-chip:focus-visible { outline: 2px solid var(--color-sky-accent); outline-offset: 2px; }
+.filter-chip[aria-pressed="true"] { background: var(--color-navy-900); border-color: var(--color-navy-900); color: #fff; }
+
+/* ---------- typed headline caret ---------- */
+@keyframes caret { 50% { opacity: 0; } }
+.type-caret { display: inline-block; width: 0.08em; height: 0.85em; margin-left: 0.06em; vertical-align: -0.05em; background: #5bb8f5; animation: caret 1s steps(1) infinite; }
+.type-caret-idle { opacity: 0; animation: none; }
+
+/* ---------- back to top plane ---------- */
+.to-top { opacity: 0; transform: translateY(16px) scale(.8); pointer-events: none; transition: opacity .3s, transform .3s, background-color .2s; }
+.to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.to-top.is-shown:hover { background: var(--color-navy-700); transform: translateY(-3px); }
+.to-top:focus-visible { outline: 2px solid var(--color-sky-accent); outline-offset: 3px; }
+@keyframes takeoff { 0% { transform: translateY(0) rotate(-45deg); opacity: 1; } 60% { opacity: 1; } 100% { transform: translateY(-90px) rotate(-45deg); opacity: 0; } }
+.to-top.is-flying .to-top-plane { animation: takeoff .8s ease-in forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top.is-shown:hover { transition: opacity .01ms; transform: none; }
+  .to-top.is-flying .to-top-plane { animation: none; }
+  .type-caret { animation: none; }
+}
+
+/* ---------- night flight (dark mode) ---------- */
+.dark { color-scheme: dark; }
+.dark body { background: #060f24; color: #d5dff2; }
+.dark main .bg-white { background-color: #0d1c3b; }
+.dark main .bg-slate-50\/70, .dark main .bg-slate-50 { background-color: #091730; }
+.dark main .bg-slate-100 { background-color: #14274d; }
+.dark main .bg-sky-soft, .dark main .bg-sky-soft\/70 { background-color: #14305c; }
+.dark main .border-navy-900\/10, .dark main .border-navy-900\/20, .dark main .border-navy-900\/25 { border-color: rgba(120, 170, 235, 0.22); }
+.dark main .border-navy-900\/15 { border-color: rgba(120, 170, 235, 0.3); }
+.dark main .text-navy-900, .dark main .text-navy-800, .dark main .text-navy-700 { color: #eef4ff; }
+.dark main .text-ink, .dark main .text-ink\/70, .dark main .text-ink\/75, .dark main .text-ink\/80 { color: #bccbe6; }
+.dark main .text-slate-500, .dark main .text-slate-600, .dark main .text-slate-700 { color: #9db0d2; }
+.dark main .text-sky-600, .dark main .text-sky-700 { color: #7cc8fb; }
+.dark main section:not(#home) .bg-navy-900 { background-color: #1b4189; color: #fff; }
+.dark main section:not(#home) .bg-navy-900:hover { background-color: #2a5bb5; }
+.dark main .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.16); }
+.dark main .bg-teal-50 { background-color: rgba(20, 184, 166, 0.16); }
+.dark main .bg-amber-50 { background-color: rgba(245, 158, 11, 0.16); }
+.dark main .bg-orange-50 { background-color: rgba(249, 115, 22, 0.16); }
+.dark main .text-emerald-700 { color: #6ee7b7; }
+.dark main .text-teal-700 { color: #5eead4; }
+.dark main .text-amber-700 { color: #fcd34d; }
+.dark main .text-orange-700 { color: #fdba74; }
+.dark main .bg-sky-soft.text-navy-700 { color: #cfe6ff; }
+.dark .filter-chip { background: #0d1c3b; color: #cfe0fb; border-color: rgba(120, 170, 235, 0.3); }
+.dark .filter-chip[aria-pressed="true"] { background: #5bb8f5; border-color: #5bb8f5; color: #061330; }
+.dark .search-input { background: #0d1c3b; color: #eef4ff; }
+.dark .timeline-dot { background: #060f24; }
+.dark .project-card:hover { border-color: #5bb8f5; }
+.dark .project-card:hover .card-icon { background: #5bb8f5; color: #061330; }
+.dark .to-top { background: #0d1c3b; }

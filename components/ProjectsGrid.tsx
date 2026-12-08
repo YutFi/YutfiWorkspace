@@ -1,0 +1,114 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
+import type { ResolvedProject } from "@/lib/projects";
+import { canonicalTool } from "@/lib/skills";
+import ProjectCard from "./ProjectCard";
+import Reveal from "./Reveal";
+
+export default function ProjectsGrid({ projects }: { projects: ResolvedProject[] }) {
+  const [query, setQuery] = useState("");
+  const [tool, setTool] = useState<string | null>(null);
+
+  // Tools used by two or more projects become filter chips.
+  const chips = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of projects) for (const t of new Set(p.tech.map(canonicalTool))) counts.set(t, (counts.get(t) ?? 0) + 1);
+    return [...counts.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+  }, [projects]);
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return projects.filter((p) => {
+      if (tool && !p.tech.map(canonicalTool).includes(tool)) return false;
+      if (!q) return true;
+      const hay = [p.title, p.category, p.summary, p.description, p.status ?? "", ...p.tech, ...p.highlights].join(" ").toLowerCase();
+      return q.split(/\s+/).every((w) => hay.includes(w));
+    });
+  }, [projects, query, tool]);
+
+  const filtering = query.trim() !== "" || tool !== null;
+  const clear = () => {
+    setQuery("");
+    setTool(null);
+  };
+
+  // A link such as a skill chip jumps to a card that may be filtered out: reset filters first.
+  useEffect(() => {
+    function onHash() {
+      const id = window.location.hash.slice(1);
+      if (id && projects.some((p) => p.id === id)) {
+        clear();
+        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
+    }
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [projects]);
+
+  return (
+    <>
+      <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative w-full lg:max-w-sm">
+          <label htmlFor="project-search" className="sr-only">Search projects</label>
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+          <input
+            id="project-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by name, tool or status"
+            className="search-input w-full rounded-md border border-navy-900/15 bg-white py-2.5 pl-9 pr-9 text-sm text-ink placeholder:text-slate-500 focus:border-sky-accent focus:outline-none focus:ring-2 focus:ring-sky-accent/40"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-navy-900"
+            >
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          )}
+        </div>
+
+        <div role="group" aria-label="Filter by tool" className="flex flex-wrap gap-2">
+          <button type="button" aria-pressed={tool === null} onClick={() => setTool(null)} className="filter-chip">
+            All
+          </button>
+          {chips.map((c) => (
+            <button key={c} type="button" aria-pressed={tool === c} onClick={() => setTool(tool === c ? null : c)} className="filter-chip">
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-600">
+        {filtering ? `Showing ${visible.length} of ${projects.length} projects` : `${projects.length} projects`}
+        {filtering && (
+          <button type="button" onClick={clear} className="ml-3 font-medium text-navy-800 underline-offset-2 hover:underline">
+            Clear filters
+          </button>
+        )}
+      </p>
+
+      {visible.length === 0 ? (
+        <div className="mt-6 rounded-xl border border-dashed border-navy-900/20 bg-white p-10 text-center text-sm text-ink/70">
+          No project matches that search. <button type="button" onClick={clear} className="font-semibold text-navy-800 underline">Show all projects</button>
+        </div>
+      ) : (
+        <div className="mt-6 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map((p, i) => (
+            <div key={p.id} id={p.id} className="scroll-mt-24">
+              <Reveal delay={(i % 3) * 110}>
+                <ProjectCard project={p} />
+              </Reveal>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
