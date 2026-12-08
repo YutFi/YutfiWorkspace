@@ -9,6 +9,14 @@ export interface Step {
 
 export const chains: { title: string; steps: Step[] }[] = [
   {
+    title: "Daily reporting",
+    steps: [
+      { label: "Daily SAP exports" },
+      { label: "Shipment Report Generator", projectId: "shipment-report-generator" },
+      { label: "Daily shipment report" },
+    ],
+  },
+  {
     title: "Master data to kit tracking",
     steps: [
       {
