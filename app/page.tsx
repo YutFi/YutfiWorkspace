@@ -9,11 +9,12 @@ import { getProjects } from "@/lib/projects";
 export default function Home() {
   const projects = getProjects();
   const tools = new Set(projects.flatMap((p) => p.tech));
+  const completed = projects.filter((p) => p.status?.startsWith("Completed")).length;
   const stats = [
-    { label: "Projects", value: projects.length },
-    { label: "Completed", value: projects.filter((p) => p.status?.startsWith("Completed")).length },
-    { label: "Process areas", value: 3 },
-    { label: "Tools & technologies", value: tools.size },
+    { label: "Projects", value: projects.length, fraction: 1 },
+    { label: "Completed", value: completed, fraction: completed / projects.length },
+    { label: "Process areas", value: 3, fraction: 1 },
+    { label: "Tools & technologies", value: tools.size, fraction: 1 },
   ];
 
   return (

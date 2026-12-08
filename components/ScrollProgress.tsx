@@ -2,22 +2,30 @@
 
 import { useEffect, useRef } from "react";
 
-/** Thin bar at the top of the page showing how far you have scrolled. */
+/** Thin bar at the top of the page showing scroll progress. Also publishes --sy for parallax layers. */
 export default function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
     const update = () => {
+      raf = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? window.scrollY / max : 0;
       if (ref.current) ref.current.style.transform = `scaleX(${p})`;
+      if (!reduce) document.documentElement.style.setProperty("--sy", String(Math.min(window.scrollY, 900)));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
     };
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 

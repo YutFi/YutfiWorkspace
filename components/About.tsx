@@ -1,5 +1,6 @@
 import { Workflow, ChartNoAxesCombined, MonitorPlay } from "lucide-react";
 import Reveal from "./Reveal";
+import SectionDivider from "./SectionDivider";
 
 const pillars = [
   {
@@ -21,8 +22,9 @@ const pillars = [
 
 export default function About() {
   return (
-    <section id="about" className="py-20">
+    <section id="about" className="pb-20 pt-12">
       <div className="mx-auto max-w-6xl px-5">
+        <div className="mb-14"><SectionDivider /></div>
         <Reveal>
           <h2 className="text-3xl font-semibold tracking-tight text-navy-900">About</h2>
           <div className="title-bar mt-2 h-1 rounded bg-sky-accent" />

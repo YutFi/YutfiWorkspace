@@ -1,16 +1,57 @@
 import { ArrowDown, Plane } from "lucide-react";
 import CountUp from "./CountUp";
+import HudReadout from "./HudReadout";
 
-export default function Hero({ stats }: { stats: { label: string; value: number }[] }) {
+export interface HeroStat {
+  label: string;
+  value: number;
+  /** 0 to 1: how much of the dial arc is filled. */
+  fraction: number;
+}
+
+const R = 34;
+const C = 2 * Math.PI * R; // 213.6
+
+function Dial({ stat }: { stat: HeroStat }) {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="relative h-[84px] w-[84px] shrink-0">
+        <svg viewBox="0 0 84 84" className="h-full w-full -rotate-90" aria-hidden>
+          <circle cx="42" cy="42" r={R} fill="none" stroke="rgba(91,184,245,.18)" strokeWidth="3" />
+          <circle
+            cx="42" cy="42" r={R} fill="none" stroke="#5bb8f5" strokeWidth="3" strokeLinecap="round"
+            className="dial-arc"
+            style={{ strokeDashoffset: C * (1 - Math.min(Math.max(stat.fraction, 0), 1)) }}
+          />
+          <circle cx="42" cy="42" r="42" fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="1" strokeDasharray="1 5.9" />
+        </svg>
+        <span className="absolute inset-0 flex items-center justify-center text-2xl font-semibold tabular-nums text-white">
+          <CountUp value={stat.value} />
+        </span>
+      </div>
+      <span className="max-w-[6rem] text-xs uppercase leading-snug tracking-wider text-white/60">{stat.label}</span>
+    </div>
+  );
+}
+
+export default function Hero({ stats }: { stats: HeroStat[] }) {
   return (
     <section
       id="home"
       className="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 text-white"
     >
+      {/* starfield, two depths with slow parallax */}
+      <div aria-hidden className="parallax absolute inset-x-0 -top-10 h-[130%]" style={{ "--speed": 0.12 } as React.CSSProperties}>
+        <div className="stars-far twinkle-a absolute inset-0" />
+      </div>
+      <div aria-hidden className="parallax absolute inset-x-0 -top-10 h-[130%]" style={{ "--speed": 0.25 } as React.CSSProperties}>
+        <div className="stars-near twinkle-b absolute inset-0" />
+      </div>
+
       {/* drifting engineering grid */}
       <div
         aria-hidden
-        className="grid-drift absolute inset-0 opacity-[0.12]"
+        className="grid-drift absolute inset-0 opacity-[0.1]"
         style={{
           backgroundImage:
             "linear-gradient(#5bb8f5 1px, transparent 1px), linear-gradient(90deg, #5bb8f5 1px, transparent 1px)",
@@ -21,22 +62,37 @@ export default function Hero({ stats }: { stats: { label: string; value: number 
       <div aria-hidden className="orb-a absolute -left-24 top-10 h-72 w-72 rounded-full bg-sky-accent/20 blur-3xl" />
       <div aria-hidden className="orb-b absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-navy-700/60 blur-3xl" />
 
+      {/* contrails */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <span className="contrail" style={{ top: "78%", animationDelay: "1s" }} />
+        <span className="contrail" style={{ top: "92%", width: 200, animationDelay: "6.5s" }} />
+      </div>
+
       {/* animated flight path */}
       <div aria-hidden className="absolute right-6 top-16 hidden h-[300px] w-[600px] lg:block">
         <svg viewBox="0 0 600 300" className="h-full w-full">
-          <path
-            d="M 0 260 C 150 40, 380 300, 600 30"
-            fill="none"
-            stroke="#5bb8f5"
-            strokeOpacity="0.45"
-            strokeWidth="1.5"
-            className="flight-path"
-          />
+          <path d="M 0 260 C 150 40, 380 300, 600 30" fill="none" stroke="#5bb8f5" strokeOpacity="0.45" strokeWidth="1.5" className="flight-path" />
         </svg>
         <div className="plane absolute left-0 top-0 text-sky-accent">
           <Plane className="h-6 w-6" />
         </div>
       </div>
+
+      {/* radar */}
+      <div aria-hidden className="absolute bottom-10 right-16 hidden opacity-80 xl:block">
+        <div className="radar">
+          <span className="radar-sweep" />
+          <span className="blip" style={{ left: "68%", top: "30%", animationDelay: "1.2s" }} />
+          <span className="blip" style={{ left: "35%", top: "62%", animationDelay: "3.6s" }} />
+          <span className="blip" style={{ left: "58%", top: "76%", animationDelay: "5.6s" }} />
+        </div>
+      </div>
+
+      {/* HUD corner brackets */}
+      <span aria-hidden className="hud-corner left-5 top-20 border-l border-t" />
+      <span aria-hidden className="hud-corner right-5 top-20 border-r border-t" />
+      <span aria-hidden className="hud-corner bottom-5 left-5 border-b border-l" />
+      <span aria-hidden className="hud-corner bottom-5 right-5 border-b border-r" />
 
       <div className="relative mx-auto max-w-6xl px-5 py-24 sm:py-32">
         <p className="fade-up text-sm font-medium uppercase tracking-[0.2em] text-sky-accent">YutfiWorkspace</p>
@@ -47,23 +103,21 @@ export default function Hero({ stats }: { stats: { label: string; value: number 
           A collection of my projects, development work and technical explorations.
         </p>
 
-        <dl className="fade-up mt-10 flex flex-wrap gap-x-10 gap-y-5 [animation-delay:300ms]">
+        <div className="fade-up mt-10 flex flex-wrap gap-x-8 gap-y-5 [animation-delay:300ms]">
           {stats.map((s) => (
-            <div key={s.label}>
-              <dd className="text-3xl font-semibold text-white tabular-nums">
-                <CountUp value={s.value} />
-              </dd>
-              <dt className="mt-1 text-xs uppercase tracking-wider text-white/60">{s.label}</dt>
-            </div>
+            <Dial key={s.label} stat={s} />
           ))}
-        </dl>
+        </div>
 
-        <a
-          href="#projects"
-          className="fade-up mt-10 inline-flex items-center gap-2 rounded-md bg-sky-accent px-5 py-3 text-sm font-semibold text-navy-950 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lg [animation-delay:400ms]"
-        >
-          View projects <ArrowDown className="bob h-4 w-4" aria-hidden />
-        </a>
+        <div className="fade-up mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 [animation-delay:400ms]">
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 rounded-md bg-sky-accent px-5 py-3 text-sm font-semibold text-navy-950 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lg"
+          >
+            View projects <ArrowDown className="bob h-4 w-4" aria-hidden />
+          </a>
+          <HudReadout />
+        </div>
       </div>
     </section>
   );
