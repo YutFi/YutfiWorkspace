@@ -3,6 +3,8 @@
 A simple portfolio of my projects, with a button that opens each project's files.
 Next.js + TypeScript + Tailwind CSS + Lucide icons. Static site, no database, no login, no paid services.
 
+**Live site:** https://yutfi.github.io/YutfiWorkspace/ (deployed automatically from `main` by GitHub Pages)
+
 ## Run
 
 ```bash
@@ -10,6 +12,8 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # static site in ./out
 ```
+
+Every push to `main` redeploys via `.github/workflows/pages.yml`. The public site shows placeholder paths; real paths only appear in a local build.
 
 ## Edit projects
 
