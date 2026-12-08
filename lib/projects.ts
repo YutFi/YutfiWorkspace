@@ -86,10 +86,10 @@ export const projects: Project[] = [
     locations: [
       {
         label: "Macro data capture",
-        file: "Skills_Matrix_Master",
+        file: "Skills_Matrix_Master.xlsm",
         path: "Projects\\Skill_Matrix\\Skill_Matrix_Master_Dashboard_Data",
       },
-      { label: "Dashboard", file: "Prototype 2 Skill Matrix", path: "Projects\\Skill_Matrix" },
+      { label: "Dashboard", file: "Prototype 2 Skill Matrix.pbix", path: "Projects\\Skill_Matrix" },
     ],
   },
   {
@@ -154,10 +154,10 @@ export const projects: Project[] = [
     locations: [
       {
         label: "Macros for data capture & control for index (TV)",
-        file: "OpsCellBoardMacros",
+        file: "OpsCellBoardMacros.xlsm",
         path: "Projects\\OpsCellBoardMacros_kit",
       },
-      { label: "Slide template", file: "OperationBoard_Template", path: "Projects" },
+      { label: "Slide template", file: "OperationBoard_Template.pptx", path: "Projects" },
       { label: "Index file", file: "index", path: "Projects\\OpsCellBoardMacros_kit" },
     ],
   },
