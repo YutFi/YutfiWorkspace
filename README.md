@@ -37,3 +37,10 @@ auto-advancing and looping, under a dark navy overlay so the text stays readable
 Only use photos you have the rights to, and fill in `credit`, `license` and `sourceUrl`: the credit is shown on
 the hero. With no photos the animated gradient hero is shown. With reduced motion the first photo stays still.
 Keep each photo around 300 KB (1920 px wide, JPEG or WebP).
+
+### Photo credits
+
+The six hero photos are aircraft images supplied by the site owner: Boeing 787 variants and a 787 formation
+(images from Boeing), the Airbus A380 (images from Airbus) and a Boeing 787 in Malaysia Airlines livery.
+They are copyrighted by their owners and are **not openly licensed**: they are shown with credit on the hero
+and should be replaced with images you hold the rights to if the site is used beyond a personal portfolio.

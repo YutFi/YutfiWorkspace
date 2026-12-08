@@ -1,3 +1,46 @@
 {
-  "images": []
+  "images": [
+    {
+      "aircraft": "Boeing 787, Malaysia Airlines livery",
+      "src": "/media/hero/malaysia-787.jpg",
+      "credit": "Malaysia Airlines / Boeing",
+      "license": "all rights reserved, not openly licensed",
+      "position": "center 38%"
+    },
+    {
+      "aircraft": "Airbus A380",
+      "src": "/media/hero/a380-front.jpg",
+      "credit": "Airbus",
+      "license": "all rights reserved, not openly licensed",
+      "position": "center 45%"
+    },
+    {
+      "aircraft": "Boeing 787-8",
+      "src": "/media/hero/boeing-787-8.jpg",
+      "credit": "Boeing",
+      "license": "all rights reserved, not openly licensed",
+      "position": "center 45%"
+    },
+    {
+      "aircraft": "Airbus A380",
+      "src": "/media/hero/a380-sunset.jpg",
+      "credit": "Airbus",
+      "license": "all rights reserved, not openly licensed",
+      "position": "center 50%"
+    },
+    {
+      "aircraft": "Boeing 787 family",
+      "src": "/media/hero/boeing-787-family.jpg",
+      "credit": "Boeing",
+      "license": "all rights reserved, not openly licensed",
+      "position": "center 40%"
+    },
+    {
+      "aircraft": "Boeing 787-10",
+      "src": "/media/hero/boeing-787-10.jpg",
+      "credit": "Boeing",
+      "license": "all rights reserved, not openly licensed",
+      "position": "center 52%"
+    }
+  ]
 }

@@ -44,6 +44,7 @@ export default function HeroSlideshow({ images }: { images: HeroImage[] }) {
               src={url(img.src)}
               alt=""
               className="h-full w-full object-cover"
+              style={{ objectPosition: img.position ?? "center" }}
               decoding="async"
               loading={i === 0 ? "eager" : "lazy"}
             />
@@ -51,13 +52,16 @@ export default function HeroSlideshow({ images }: { images: HeroImage[] }) {
         ))}
       </div>
       {/* dark navy overlay keeps the text readable on any photo */}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy-950/92 via-navy-900/80 to-navy-900/60" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy-950/92 via-navy-900/72 to-navy-900/45" />
       <p className="absolute bottom-3 right-5 z-10 max-w-[60%] truncate text-right text-[10px] text-white/55">
-        {current.aircraft}: photo by{" "}
-        <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-          {current.credit}
-        </a>
-        , {current.license}
+        {current.aircraft}: image ©{" "}
+        {current.sourceUrl ? (
+          <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+            {current.credit}
+          </a>
+        ) : (
+          current.credit
+        )}
       </p>
     </>
   );
