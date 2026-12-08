@@ -209,6 +209,24 @@ export const projects: Project[] = [
     path: "Projects",
     locations: [{ label: "PowerPoint", file: "Shopfloor_Latest_Layout_Valve_ACM", path: "Projects" }],
   },
+  {
+    id: "internship-presentation",
+    title: "Internship Presentation",
+    category: "Academic",
+    summary: "Slide deck presenting my internship projects to my academic supervisor.",
+    description:
+      "A short slide deck prepared for my academic supervisor that walks through the projects from my Operations Automation and Analytics internship: how each was built, what I learned, how it connects to my Big Data skills, and the impact on the team.",
+    highlights: [
+      "Projects presented in date order",
+      "What each one taught me and how it was built",
+      "Link between the work and my Big Data studies",
+    ],
+    tech: ["PowerPoint"],
+    icon: "presentation",
+    root: "onedrive",
+    path: "",
+    locations: [{ label: "PowerPoint", file: "Internship_Presentation_Ariff_Lutfi", path: "" }],
+  },
 ];
 
 interface LocalOverride {
@@ -234,8 +252,11 @@ export interface ResolvedProject extends Project {
 export function getProjects(): ResolvedProject[] {
   const override = loadOverride();
   const roots = { ...defaultRoots, ...override.roots };
-  const join = (root: RootKey, rel: string) =>
-    `${roots[root].replace(/[\\/]+$/, "")}\\${rel.replace(/^[\\/]+/, "")}`;
+  const join = (root: RootKey, rel: string) => {
+    const base = roots[root].replace(/[\\/]+$/, "");
+    const tail = rel.replace(/^[\\/]+/, "");
+    return tail ? `${base}\\${tail}` : base;
+  };
 
   return projects.map((p) => {
     const o = override.projects?.[p.id];
