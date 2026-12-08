@@ -3,8 +3,6 @@
 
 export type RootKey = "network" | "onedrive";
 
-export const PROTOCOL = "yutfiworkspace"; // custom Windows link handler, see windows-helper/
-
 export const roots: Record<RootKey, string> = {
   // Company shared network folder (UNC path). PLACEHOLDER: replace with your real one.
   // A mapped drive letter such as "S:" also works on your own PC.

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   ChartColumn, Users, Truck, Database, Monitor, Plane, PackageX, Presentation,
-  FolderOpen, Copy, Check, type LucideIcon,
+  Copy, Check, type LucideIcon,
 } from "lucide-react";
 import type { IconName, ResolvedProject } from "@/lib/projects";
 
@@ -14,7 +14,6 @@ const icons: Record<IconName, LucideIcon> = {
 
 export default function ProjectCard({ project, index }: { project: ResolvedProject; index: number }) {
   const [copied, setCopied] = useState(false);
-  const [hint, setHint] = useState(false);
   const Icon = icons[project.icon];
 
   async function copyPath() {
@@ -68,32 +67,18 @@ export default function ProjectCard({ project, index }: { project: ResolvedProje
         {project.fullPath}
       </p>
 
-      <div className="mt-4 flex gap-2">
-        <a
-          href={project.openUrl}
-          onClick={() => setHint(true)}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-700"
-        >
-          <FolderOpen className="h-4 w-4" aria-hidden /> Open Project Files
-        </a>
-        <button
-          type="button"
-          onClick={copyPath}
-          aria-label={`Copy folder path for ${project.title}`}
-          className="inline-flex items-center gap-1.5 rounded-md border border-navy-900/15 px-3 text-sm text-navy-800 transition-colors hover:bg-sky-soft"
-        >
-          {copied ? <Check className="h-4 w-4 text-emerald-600" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
-          <span className="hidden sm:inline">{copied ? "Copied" : "Copy path"}</span>
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={copyPath}
+        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-700"
+      >
+        {copied ? <Check className="h-4 w-4 text-sky-accent" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+        {copied ? "Copied!" : "Copy path"}
+      </button>
 
-      {(hint || copied) && (
-        <p role="status" className="mt-3 text-xs text-slate-500">
-          {copied
-            ? "Path copied. Paste it into the File Explorer address bar."
-            : "Nothing opened? Browsers block direct folder access, so install the one-time Windows helper (see About) or use Copy path."}
-        </p>
-      )}
+      <p role="status" className="mt-3 min-h-4 text-xs text-slate-500">
+        {copied && "Paste it into the File Explorer address bar to open."}
+      </p>
     </article>
   );
 }

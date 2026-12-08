@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { roots as defaultRoots, PROTOCOL, type RootKey } from "./config";
+import { roots as defaultRoots, type RootKey } from "./config";
 
 export type IconName =
   | "chart" | "users" | "truck" | "database" | "monitor" | "plane" | "package" | "presentation";
@@ -15,7 +15,6 @@ export interface Project {
   root: RootKey;
   /** Path relative to the root. Use "\" separators. */
   path: string;
-  /** "file" opens the containing folder with the file highlighted (it never runs the file). */
   kind: "folder" | "file";
 }
 
@@ -135,7 +134,6 @@ function loadOverride(): LocalOverride {
 
 export interface ResolvedProject extends Project {
   fullPath: string;
-  openUrl: string;
 }
 
 /** Runs at build time only (server side). */
@@ -147,10 +145,6 @@ export function getProjects(): ResolvedProject[] {
     const root = o?.root ?? p.root;
     const rel = (o?.path ?? p.path).replace(/^[\\/]+/, "");
     const fullPath = `${roots[root].replace(/[\\/]+$/, "")}\\${rel}`;
-    return {
-      ...p,
-      fullPath,
-      openUrl: `${PROTOCOL}://open?kind=${p.kind}&path=${encodeURIComponent(fullPath)}`,
-    };
+    return { ...p, fullPath };
   });
 }

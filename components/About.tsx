@@ -10,15 +10,10 @@ export default function About() {
             files are kept, so I can get back to any of them in one click.
           </p>
           <div className="rounded-xl bg-sky-soft p-6 text-sm leading-relaxed text-ink/80">
-            <h3 className="font-semibold text-navy-900">How &quot;Open Project Files&quot; works</h3>
+            <h3 className="font-semibold text-navy-900">How to open a project&apos;s files</h3>
             <p className="mt-2">
-              Normal browsers block web pages from opening local or network folders. To make the button work
-              on Windows, run <code className="rounded bg-white px-1">windows-helper\install.ps1</code> once
-              (no admin rights needed). It registers a small link handler that opens the folder in File Explorer.
-              For files, Explorer highlights the file instead of running it.
-            </p>
-            <p className="mt-2">
-              Without the helper, use <strong>Copy path</strong> and paste it into the File Explorer address bar.
+              Browsers block web pages from opening local or network folders. Click <strong>Copy path</strong> on a
+              project card, then paste it into the File Explorer address bar (or press Win + R and paste).
             </p>
           </div>
         </div>
