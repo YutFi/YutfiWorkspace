@@ -3,22 +3,18 @@
 export interface Step {
   label: string;
   projectId?: string;
+  /** Tools that sit inside this same box (e.g. a source that includes a generator). */
+  includes?: { label: string; projectId: string }[];
 }
 
 export const chains: { title: string; steps: Step[] }[] = [
   {
-    title: "Daily reporting",
-    steps: [
-      { label: "Daily SAP exports" },
-      { label: "Shipment Report Generator", projectId: "shipment-report-generator" },
-      { label: "Daily shipment report" },
-    ],
-  },
-  {
     title: "Master data to kit tracking",
     steps: [
-      { label: "Daily source files" },
-      { label: "Shipment Report Generator", projectId: "shipment-report-generator" },
+      {
+        label: "Daily source files",
+        includes: [{ label: "Shipment Report Generator", projectId: "shipment-report-generator" }],
+      },
       { label: "Master Data Generator", projectId: "master-data-generator" },
       { label: "A380 Kit Tracker", projectId: "a380-kit-tracker" },
     ],
