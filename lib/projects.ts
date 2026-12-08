@@ -110,7 +110,7 @@ export const projects: Project[] = [
     root: "network",
     path: "Projects\\Logbook_Material_Master",
     locations: [
-      { label: "Macros", file: "Shipment_Report_Generator_Auto", path: "Projects\\Logbook_Material_Master" },
+      { label: "Macros", file: "Shipment_Report_Generator_Auto.xlsm", path: "Projects\\Logbook_Material_Master" },
     ],
   },
   {
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     root: "network",
     path: "Projects\\Logbook_Material_Master",
     locations: [
-      { label: "Macros", file: "Master Data Generator (Latest 13-11-2026)", path: "Projects\\Logbook_Material_Master" },
+      { label: "Macros", file: "Master Data Generator (Latest 13-11-2026).xlsm", path: "Projects\\Logbook_Material_Master" },
     ],
   },
   {
@@ -178,7 +178,7 @@ export const projects: Project[] = [
     status: "Completed",
     root: "network",
     path: "Projects\\Planning_2026",
-    locations: [{ label: "Macros", file: "A380_Kit_Tracker", path: "Projects\\Planning_2026" }],
+    locations: [{ label: "Macros", file: "A380_Kit_Tracker.xlsm", path: "Projects\\Planning_2026" }],
   },
   {
     id: "short-shipment-tracker",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     status: "Still in review",
     root: "network",
     path: "Projects\\Short_Shipment_Tracker",
-    locations: [{ label: "Macros", file: "Short Shipment Report (13-11-26)", path: "Projects\\Short_Shipment_Tracker" }],
+    locations: [{ label: "Macros", file: "Short Shipment Report (13-11-26).xlsm", path: "Projects\\Short_Shipment_Tracker" }],
   },
   {
     id: "shopfloor-layout",
@@ -216,7 +216,7 @@ export const projects: Project[] = [
     status: "Needs review",
     root: "network",
     path: "Projects",
-    locations: [{ label: "PowerPoint", file: "Shopfloor_Latest_Layout_Valve_ACM", path: "Projects" }],
+    locations: [{ label: "PowerPoint", file: "Shopfloor_Latest_Layout_Valve_ACM.pptx", path: "Projects" }],
   },
   {
     id: "internship-presentation",
@@ -232,9 +232,10 @@ export const projects: Project[] = [
     ],
     tech: ["PowerPoint"],
     icon: "presentation",
+    status: "Completed",
     root: "onedrive",
     path: "",
-    locations: [{ label: "PowerPoint", file: "Internship_Presentation_Ariff_Lutfi", path: "" }],
+    locations: [{ label: "PowerPoint", file: "Internship_Presentation_Ariff_Lutfi.pptx", path: "" }],
   },
 ];
 
@@ -261,11 +262,9 @@ export interface ResolvedProject extends Project {
 export function getProjects(): ResolvedProject[] {
   const override = loadOverride();
   const roots = { ...defaultRoots, ...override.roots };
-  const join = (root: RootKey, rel: string) => {
-    const base = roots[root].replace(/[\\/]+$/, "");
-    const tail = rel.replace(/^[\\/]+/, "");
-    return tail ? `${base}\\${tail}` : base;
-  };
+  const clean = (x: string) => x.replace(/^[\\/]+|[\\/]+$/g, "");
+  const join = (root: RootKey, ...parts: string[]) =>
+    [roots[root].replace(/[\\/]+$/, ""), ...parts.map(clean).filter(Boolean)].join("\\");
 
   return projects.map((p) => {
     const o = override.projects?.[p.id];
@@ -274,7 +273,10 @@ export function getProjects(): ResolvedProject[] {
     const resolvedLocations = p.locations?.map((l, i) => ({
       label: l.label,
       file: l.file,
-      fullPath: join(root, o?.locations?.[i] ?? l.path),
+      // With a file name, copy the full file path (folder + file). Without one, copy the folder.
+      fullPath: l.file
+        ? join(root, o?.locations?.[i] ?? l.path, l.file)
+        : join(root, o?.locations?.[i] ?? l.path),
     }));
     return { ...p, fullPath, resolvedLocations };
   });
