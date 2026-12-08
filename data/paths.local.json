@@ -41,15 +41,24 @@
     },
     "a380-kit-tracker": {
       "root": "network",
-      "path": "Material\\Mat_Internal\\Reporting Husna\\3. Planning\\2026\\A380_Kit_Tracker.xlsm"
+      "path": "Material\\Mat_Internal\\Reporting Husna\\3. Planning\\2026",
+      "locations": [
+        "Material\\Mat_Internal\\Reporting Husna\\3. Planning\\2026"
+      ]
     },
     "short-shipment-tracker": {
       "root": "network",
-      "path": "Material\\Discrepancy\\9. Short Shipment Tracker\\Short Shipment Report (13-11-26).xlsm"
+      "path": "Material\\Discrepancy\\9. Short Shipment Tracker",
+      "locations": [
+        "Material\\Discrepancy\\9. Short Shipment Tracker"
+      ]
     },
     "shopfloor-layout": {
       "root": "network",
-      "path": "ACE\\005. CORE BOARD\\2026\\Operation Cell Board\\Shopfloor_Latest_Layout_Valve_ACM.pptx"
+      "path": "ACE\\005. CORE BOARD\\2026\\Operation Cell Board",
+      "locations": [
+        "ACE\\005. CORE BOARD\\2026\\Operation Cell Board"
+      ]
     }
   }
 }

@@ -161,7 +161,8 @@ export const projects: Project[] = [
     icon: "plane",
     status: "Ongoing",
     root: "network",
-    path: "Projects\\A380_Kit_Tracker.xlsm",
+    path: "Projects\\Planning_2026",
+    locations: [{ label: "Macros", file: "A380_Kit_Tracker", path: "Projects\\Planning_2026" }],
   },
   {
     id: "short-shipment-tracker",
@@ -178,7 +179,8 @@ export const projects: Project[] = [
     icon: "package",
     status: "Ongoing",
     root: "network",
-    path: "Projects\\Short_Shipment_Report.xlsm",
+    path: "Projects\\Short_Shipment_Tracker",
+    locations: [{ label: "Macros", file: "Short Shipment Report (13-11-26)", path: "Projects\\Short_Shipment_Tracker" }],
   },
   {
     id: "shopfloor-layout",
@@ -193,7 +195,8 @@ export const projects: Project[] = [
     tech: ["PowerPoint"],
     icon: "presentation",
     root: "network",
-    path: "Projects\\Shopfloor_Latest_Layout_Valve_ACM.pptx",
+    path: "Projects",
+    locations: [{ label: "PowerPoint", file: "Shopfloor_Latest_Layout_Valve_ACM", path: "Projects" }],
   },
 ];
 
