@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   ChartColumn, Users, Truck, Database, Monitor, Plane, PackageX, Presentation,
-  Copy, Check, CircleCheck, type LucideIcon,
+  Copy, Check, CircleCheck, ExternalLink, type LucideIcon,
 } from "lucide-react";
 import type { IconName, ResolvedProject } from "@/lib/projects";
 
@@ -90,6 +90,22 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
         )}
         {copied ? "Copied!" : "Copy path"}
       </button>
+
+      {project.links && project.links.length > 0 && (
+        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+          {project.links.map((l) => (
+            <a
+              key={l.url}
+              href={l.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-navy-900/20 px-3 py-2.5 text-sm font-semibold text-navy-800 transition duration-200 hover:border-sky-accent hover:bg-sky-soft active:scale-[0.98]"
+            >
+              <ExternalLink className="h-4 w-4" aria-hidden /> {l.label}
+            </a>
+          ))}
+        </div>
+      )}
 
       <p role="status" className="mt-3 min-h-4 text-xs text-slate-500">
         {copied && "Paste it into the File Explorer address bar to open."}

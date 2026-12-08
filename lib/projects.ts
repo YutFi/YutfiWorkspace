@@ -16,6 +16,8 @@ export interface Project {
   tech: string[];
   icon: IconName;
   status?: "Completed" | "Ongoing";
+  /** Optional web links shown as buttons next to Copy path. */
+  links?: { label: string; url: string }[];
   root: RootKey;
   /** Path relative to the root. Use "\\" separators. */
   path: string;
@@ -38,6 +40,16 @@ export const projects: Project[] = [
     tech: ["Power BI", "Power Query", "DAX", "Excel VBA", "SAP MRP"],
     icon: "chart",
     status: "Ongoing",
+    links: [
+      {
+        label: "Data capture folder",
+        url: "https://rtxusers-my.sharepoint.us/my?id=%2Fpersonal%2Fe40138585%5Fadxuser%5Fcom%2FDocuments%2FSpare%5FParts%5FAnalytics%2F01%5FRaw%5FDaily&sortField=LinkFilename&isAscending=true&viewid=7901e927%2Da56f%2D42af%2D9909%2D7c8bb6f9da4a&sharingv2=true&fromShare=true&FolderCTID=0x0120004E69228082B76A44A49BFFE7120B6260",
+      },
+      {
+        label: "Power BI dashboard",
+        url: "https://app.high.powerbigov.us/groups/d6fea8e4-4daa-4150-bd97-068c8ef4bb59/reports/e6ca6a77-5708-4172-a4d3-e3b8dda28e4f/a7f4af6f4bd5558ae745?ctid=7a18110d-ef9b-4274-acef-e62ab0fe28ed&experience=power-bi",
+      },
+    ],
     root: "onedrive",
     path: "Spare_Parts_Analytics",
   },
