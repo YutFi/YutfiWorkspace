@@ -21,6 +21,8 @@ export interface Project {
   root: RootKey;
   /** Path relative to the root. Use "\\" separators. */
   path: string;
+  /** Optional: several named places (each gets its own Copy path button). Replaces `path` on the card. */
+  locations?: { label: string; file?: string; path: string }[];
 }
 
 // Titles and descriptions are summarised from the Drive "Summary Project Logs".
@@ -69,6 +71,14 @@ export const projects: Project[] = [
     status: "Ongoing",
     root: "network",
     path: "Projects\\Skill_Matrix",
+    locations: [
+      {
+        label: "Macro data capture",
+        file: "Skills_Matrix_Master",
+        path: "Projects\\Skill_Matrix\\Skill_Matrix_Master_Dashboard_Data",
+      },
+      { label: "Dashboard", file: "Prototype 2 Skill Matrix", path: "Projects\\Skill_Matrix" },
+    ],
   },
   {
     id: "shipment-report-generator",
@@ -174,7 +184,7 @@ export const projects: Project[] = [
 
 interface LocalOverride {
   roots?: Partial<Record<RootKey, string>>;
-  projects?: Record<string, { root?: RootKey; path?: string }>;
+  projects?: Record<string, { root?: RootKey; path?: string; locations?: string[] }>;
 }
 
 function loadOverride(): LocalOverride {
@@ -188,17 +198,25 @@ function loadOverride(): LocalOverride {
 
 export interface ResolvedProject extends Project {
   fullPath: string;
+  resolvedLocations?: { label: string; file?: string; fullPath: string }[];
 }
 
 /** Runs at build time only (server side). */
 export function getProjects(): ResolvedProject[] {
   const override = loadOverride();
   const roots = { ...defaultRoots, ...override.roots };
+  const join = (root: RootKey, rel: string) =>
+    `${roots[root].replace(/[\\/]+$/, "")}\\${rel.replace(/^[\\/]+/, "")}`;
+
   return projects.map((p) => {
     const o = override.projects?.[p.id];
     const root = o?.root ?? p.root;
-    const rel = (o?.path ?? p.path).replace(/^[\\/]+/, "");
-    const fullPath = `${roots[root].replace(/[\\/]+$/, "")}\\${rel}`;
-    return { ...p, fullPath };
+    const fullPath = join(root, o?.path ?? p.path);
+    const resolvedLocations = p.locations?.map((l, i) => ({
+      label: l.label,
+      file: l.file,
+      fullPath: join(root, o?.locations?.[i] ?? l.path),
+    }));
+    return { ...p, fullPath, resolvedLocations };
   });
 }
