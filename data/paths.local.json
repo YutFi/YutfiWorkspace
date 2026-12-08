@@ -32,7 +32,12 @@
     },
     "ops-cell-board": {
       "root": "network",
-      "path": "ACE\\005. CORE BOARD\\2026\\Operation Cell Board\\OpsCellBoardMacros_kit"
+      "path": "ACE\\005. CORE BOARD\\2026\\Operation Cell Board\\OpsCellBoardMacros_kit",
+      "locations": [
+        "ACE\\005. CORE BOARD\\2026\\Operation Cell Board\\OpsCellBoardMacros_kit",
+        "ACE\\005. CORE BOARD\\2026\\Operation Cell Board",
+        "ACE\\005. CORE BOARD\\2026\\Operation Cell Board\\OpsCellBoardMacros_kit"
+      ]
     },
     "a380-kit-tracker": {
       "root": "network",

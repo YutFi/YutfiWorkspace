@@ -136,6 +136,15 @@ export const projects: Project[] = [
     status: "Ongoing",
     root: "network",
     path: "Projects\\OpsCellBoardMacros_kit",
+    locations: [
+      {
+        label: "Macros for data capture & control for index (TV)",
+        file: "OpsCellBoardMacros",
+        path: "Projects\\OpsCellBoardMacros_kit",
+      },
+      { label: "Slide template", file: "OperationBoard_Template", path: "Projects" },
+      { label: "Index file", file: "index", path: "Projects\\OpsCellBoardMacros_kit" },
+    ],
   },
   {
     id: "a380-kit-tracker",
