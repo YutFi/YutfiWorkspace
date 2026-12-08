@@ -25,7 +25,10 @@
     },
     "master-data-generator": {
       "root": "network",
-      "path": "Material\\Mat_Internal\\Reporting Husna\\1. Logbook Material Master\\Master Data Generator (Latest 13-11-2026).xlsm"
+      "path": "Material\\Mat_Internal\\Reporting Husna\\1. Logbook Material Master",
+      "locations": [
+        "Material\\Mat_Internal\\Reporting Husna\\1. Logbook Material Master"
+      ]
     },
     "ops-cell-board": {
       "root": "network",

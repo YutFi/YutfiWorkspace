@@ -115,7 +115,10 @@ export const projects: Project[] = [
     icon: "database",
     status: "Ongoing",
     root: "network",
-    path: "Projects\\Master_Data_Generator.xlsm",
+    path: "Projects\\Logbook_Material_Master",
+    locations: [
+      { label: "Macros", file: "Master Data Generator (Latest 13-11-2026)", path: "Projects\\Logbook_Material_Master" },
+    ],
   },
   {
     id: "ops-cell-board",
