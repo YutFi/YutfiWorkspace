@@ -1,8 +1,8 @@
 import { ArrowDown, Plane } from "lucide-react";
 import CountUp from "./CountUp";
 import HudReadout from "./HudReadout";
-import HeroVideo from "./HeroVideo";
-import { heroClips } from "@/lib/heroVideos";
+import HeroSlideshow from "./HeroSlideshow";
+import { heroImages } from "@/lib/heroImages";
 
 export interface HeroStat {
   label: string;
@@ -42,8 +42,8 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
       id="home"
       className="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 text-white"
     >
-      {/* optional background footage (see data/hero-videos.json) */}
-      <HeroVideo clips={heroClips} />
+      {/* optional background photos (see data/hero-images.json) */}
+      <HeroSlideshow images={heroImages} />
 
       {/* starfield, two depths with slow parallax */}
       <div aria-hidden className="parallax absolute inset-x-0 -top-10 h-[130%]" style={{ "--speed": 0.12 } as React.CSSProperties}>
