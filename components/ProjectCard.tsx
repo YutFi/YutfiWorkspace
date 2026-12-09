@@ -1,9 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ChartColumn, Users, Truck, Database, Monitor, Plane, PackageX, Presentation,
-  Copy, Check, CircleCheck, ExternalLink, ChevronDown, type LucideIcon,
+  Copy, Check, CircleCheck, ExternalLink, Maximize2, X, type LucideIcon,
 } from "lucide-react";
 import type { IconName, ResolvedProject } from "@/lib/projects";
 import StatusBadge from "./StatusBadge";
@@ -57,9 +57,44 @@ function CopyPath({ path, label = "Copy path" }: { path: string; label?: string 
 export default function ProjectCard({ project }: { project: ResolvedProject }) {
   const Icon = icons[project.icon];
   const [open, setOpen] = useState(false);
-  const panelId = useId();
+  const [closing, setClosing] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const downOnBackdrop = useRef(false);
+  const titleId = useId();
   const shownTech = project.tech.slice(0, 3);
   const moreTech = project.tech.length - shownTech.length;
+
+  function openModal() {
+    setClosing(false);
+    setOpen(true);
+  }
+
+  function closeModal() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setOpen(false);
+      return;
+    }
+    setClosing(true);
+    setTimeout(() => {
+      setOpen(false);
+      setClosing(false);
+    }, 200);
+  }
+
+  // Native <dialog> gives focus trapping, Esc handling and an inert page behind it.
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    if (open && !d.open) {
+      d.showModal();
+      document.documentElement.classList.add("modal-open");
+    } else if (!open && d.open) {
+      d.close();
+    }
+    if (!open) document.documentElement.classList.remove("modal-open");
+    return () => document.documentElement.classList.remove("modal-open");
+  }, [open]);
 
   return (
     <article className="project-card group relative flex flex-col overflow-hidden rounded-xl border border-navy-900/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-sky-accent hover:shadow-xl">
@@ -88,27 +123,59 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
 
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        aria-controls={panelId}
+        onClick={openModal}
+        aria-haspopup="dialog"
         className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md border border-navy-900/20 px-4 py-2.5 text-sm font-semibold text-navy-800 transition duration-200 hover:border-sky-accent hover:bg-sky-soft active:scale-[0.98]"
       >
-        {open ? "Hide details" : "Show details"}
-        <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden />
+        Show details
+        <Maximize2 className="h-4 w-4" aria-hidden />
       </button>
 
-      {/* Expandable details: animates height with grid rows */}
-      <div
-        id={panelId}
-        role="region"
-        aria-label={`${project.title} details`}
-        inert={!open}
-        className={`details-panel grid transition-[grid-template-rows,opacity] duration-500 ease-in-out ${
-          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-        }`}
+      {/* Pop-up with all the details */}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        className={`project-modal ${closing ? "is-closing" : ""}`}
+        onCancel={(e) => {
+          e.preventDefault();
+          closeModal();
+        }}
+        onClose={() => {
+          setOpen(false);
+          setClosing(false);
+        }}
+        onMouseDown={(e) => {
+          downOnBackdrop.current = e.target === e.currentTarget;
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget && downOnBackdrop.current) closeModal();
+        }}
       >
-        <div className="min-h-0 overflow-hidden">
-          <div className="pt-5">
+        <div className="modal-panel bg-white">
+          <div className="modal-head flex items-start gap-3 border-b border-navy-900/10 bg-white px-5 py-4 sm:px-6">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sky-soft text-navy-800">
+              <Icon className="h-5 w-5" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-medium uppercase tracking-wider text-sky-600">{project.category}</p>
+              <h3 id={titleId} className="mt-0.5 text-lg font-semibold leading-snug text-navy-900 sm:text-xl">{project.title}</h3>
+              {project.status && (
+                <div className="mt-2 inline-block">
+                  <StatusBadge status={project.status} />
+                </div>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={closeModal}
+              aria-label="Close details"
+              className="-mr-1 shrink-0 rounded-md p-2 text-slate-500 transition-colors hover:bg-sky-soft hover:text-navy-900"
+            >
+              <X className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
+
+          <div className="px-5 pb-6 pt-5 sm:px-6">
             {project.before && project.now && (
               <dl className="mb-4 space-y-2 rounded-lg bg-sky-soft/70 p-3 text-sm">
                 <div>
@@ -183,7 +250,7 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
             )}
           </div>
         </div>
-      </div>
+      </dialog>
     </article>
   );
 }

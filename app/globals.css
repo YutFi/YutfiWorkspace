@@ -265,3 +265,29 @@ section[id] { scroll-margin-top: 4.5rem; }
 .dark .project-card:hover { border-color: #5bb8f5; }
 .dark .project-card:hover .card-icon { background: #5bb8f5; color: #061330; }
 .dark .to-top { background: #0d1c3b; }
+
+/* ---------- details pop-up ---------- */
+html.modal-open { overflow: hidden; }
+.project-modal {
+  margin: auto; inset: 0; padding: 0; border: 0; background: transparent; color: var(--color-ink);
+  width: min(44rem, calc(100vw - 1.5rem)); max-width: none; max-height: calc(100dvh - 1.5rem); overflow: visible;
+}
+.project-modal:not([open]) { display: none; }
+.project-modal::backdrop { background: rgba(6, 19, 48, 0.72); backdrop-filter: blur(3px); animation: modal-fade .25s ease-out both; }
+.project-modal.is-closing::backdrop { animation: modal-fade .2s ease-in reverse both; }
+.modal-panel {
+  max-height: calc(100dvh - 1.5rem); overflow-y: auto; overscroll-behavior: contain; border-radius: 0.9rem;
+  border: 1px solid rgba(91, 184, 245, 0.35); box-shadow: 0 25px 60px rgba(6, 19, 48, 0.5), 0 0 0 1px rgba(91, 184, 245, 0.08);
+  position: relative; animation: modal-in .3s cubic-bezier(.2, .8, .2, 1) both;
+}
+.modal-panel::before { content: ""; position: sticky; top: 0; display: block; height: 3px; margin-bottom: -3px; z-index: 3; background: linear-gradient(90deg, #1b4189, #5bb8f5); }
+.modal-head { position: sticky; top: 0; z-index: 2; }
+.project-modal.is-closing .modal-panel { animation: modal-out .2s ease-in both; }
+@keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes modal-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(10px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .project-modal::backdrop, .modal-panel, .project-modal.is-closing .modal-panel, .project-modal.is-closing::backdrop { animation: none; }
+}
+.dark .project-modal { color: #d5dff2; }
+.dark .modal-panel { border-color: rgba(91, 184, 245, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7); }
