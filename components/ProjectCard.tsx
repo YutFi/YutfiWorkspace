@@ -14,21 +14,61 @@ const icons: Record<IconName, LucideIcon> = {
   monitor: Monitor, plane: Plane, package: PackageX, presentation: Presentation,
 };
 
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // Clipboard API can be blocked: fall back to a temporary textarea.
+    const t = document.createElement("textarea");
+    t.value = text;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand("copy");
+    t.remove();
+  }
+}
+
+/** On the card: an Open file link (Office files) plus a Copy path fallback. */
+function CardFileActions({ path, openUri }: { path: string; openUri?: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    await copyText(path);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  }
+
+  const base = "inline-flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold transition duration-200 active:scale-[0.98]";
+  return (
+    <div className="mt-5 flex gap-2">
+      {openUri && (
+        <a
+          href={openUri}
+          title="Opens the file in Excel, PowerPoint or Word. If nothing opens, use Copy path."
+          className={`${base} bg-navy-900 text-white hover:bg-navy-700`}
+        >
+          <ExternalLink className="h-4 w-4" aria-hidden />
+          Open file
+        </a>
+      )}
+      <button
+        type="button"
+        onClick={copy}
+        title={path}
+        className={`${base} border border-navy-900/20 text-navy-800 hover:border-sky-accent hover:bg-sky-soft`}
+      >
+        {copied ? <Check className="h-4 w-4 text-sky-accent" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+        {copied ? "Copied!" : "Copy path"}
+      </button>
+    </div>
+  );
+}
+
 function CopyPath({ path, label = "Copy path" }: { path: string; label?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(path);
-    } catch {
-      // Clipboard API can be blocked: fall back to a temporary textarea.
-      const t = document.createElement("textarea");
-      t.value = path;
-      document.body.appendChild(t);
-      t.select();
-      document.execCommand("copy");
-      t.remove();
-    }
+    await copyText(path);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   }
@@ -121,11 +161,13 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
         )}
       </ul>
 
+      <CardFileActions path={project.primaryPath} openUri={project.openUri} />
+
       <button
         type="button"
         onClick={openModal}
         aria-haspopup="dialog"
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md border border-navy-900/20 px-4 py-2.5 text-sm font-semibold text-navy-800 transition duration-200 hover:border-sky-accent hover:bg-sky-soft active:scale-[0.98]"
+        className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-md border border-navy-900/20 px-4 py-2.5 text-sm font-semibold text-navy-800 transition duration-200 hover:border-sky-accent hover:bg-sky-soft active:scale-[0.98]"
       >
         Show details
         <Maximize2 className="h-4 w-4" aria-hidden />
