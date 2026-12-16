@@ -26,8 +26,12 @@ Set `roots.network` to a UNC path (`\\SERVER\SHARE`) or a mapped drive such as `
 
 ## Opening project files
 
-Browsers block web pages from opening local or network folders, so each card has a **Copy path** button.
-It copies the folder path to the clipboard; paste it into the Windows File Explorer address bar.
+Browsers block web pages from opening local or network files (`file://` and `\\server\share` links), so each card has two buttons:
+
+- **Open file** (Excel, PowerPoint or Word files only) uses the Office link (`ms-excel:ofe|u|file:///...`). Chrome and Edge ask once to open Office; the file opens from the share. This needs Office installed on the PC.
+- **Copy path** always works. It copies the full path to the clipboard; paste it into the Windows File Explorer address bar.
+
+Paths come from `data/paths.local.json` at build time, so after you change it, rebuild and redeploy the site.
 
 ## Hero background photos (optional)
 

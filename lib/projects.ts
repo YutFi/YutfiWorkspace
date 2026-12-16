@@ -285,6 +285,35 @@ function loadOverride(): LocalOverride {
 export interface ResolvedProject extends Project {
   fullPath: string;
   resolvedLocations?: { label: string; file?: string; fullPath: string }[];
+  /** Full path of the card's main file (first location with a file name), else the project folder. */
+  primaryPath: string;
+  /** Office link that opens primaryPath in Excel, PowerPoint or Word. Undefined for other file types. */
+  openUri?: string;
+}
+
+const OFFICE_SCHEMES: Record<string, string> = {
+  xlsm: "ms-excel", xlsx: "ms-excel", xlsb: "ms-excel", xls: "ms-excel",
+  pptx: "ms-powerpoint", ppt: "ms-powerpoint",
+  docx: "ms-word", doc: "ms-word",
+};
+
+/** Turns "S:\a\b c.xlsm" into "file:///S:/a/b%20c.xlsm" and "\\\\server\\share\\x" into "file://server/share/x". */
+function toFileUrl(winPath: string): string {
+  const s = winPath.replace(/\\/g, "/");
+  if (/^[A-Za-z]:/.test(s)) {
+    return "file:///" + s.slice(0, 2) + s.slice(2).split("/").map(encodeURIComponent).join("/");
+  }
+  return "file:" + s.split("/").map(encodeURIComponent).join("/");
+}
+
+/**
+ * Office URI scheme: browsers block plain file:// links from a web page, but Office
+ * registers ms-excel:/ms-powerpoint:/ms-word: handlers that a click can open.
+ * Chrome and Edge ask once to open the app. Not verified in Chrome or Edge yet.
+ */
+export function officeOpenUri(winPath: string): string | undefined {
+  const scheme = OFFICE_SCHEMES[winPath.split(".").pop()?.toLowerCase() ?? ""];
+  return scheme ? `${scheme}:ofe|u|${toFileUrl(winPath)}` : undefined;
 }
 
 /** Runs at build time only (server side). */
@@ -307,6 +336,8 @@ export function getProjects(): ResolvedProject[] {
         ? join(root, o?.locations?.[i] ?? l.path, l.file)
         : join(root, o?.locations?.[i] ?? l.path),
     }));
-    return { ...p, fullPath, resolvedLocations };
+    const primary = resolvedLocations?.find((l) => l.file);
+    const primaryPath = primary?.fullPath ?? fullPath;
+    return { ...p, fullPath, resolvedLocations, primaryPath, openUri: primary ? officeOpenUri(primary.fullPath) : undefined };
   });
 }
