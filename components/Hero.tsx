@@ -20,9 +20,9 @@ function Dial({ stat }: { stat: HeroStat }) {
     <div className="flex items-center gap-3">
       <div className="relative h-[84px] w-[84px] shrink-0">
         <svg viewBox="0 0 84 84" className="h-full w-full -rotate-90" aria-hidden>
-          <circle cx="42" cy="42" r={R} fill="none" stroke="rgba(91,184,245,.18)" strokeWidth="3" />
+          <circle cx="42" cy="42" r={R} fill="none" stroke="rgba(255,143,176,.18)" strokeWidth="3" />
           <circle
-            cx="42" cy="42" r={R} fill="none" stroke="#5bb8f5" strokeWidth="3" strokeLinecap="round"
+            cx="42" cy="42" r={R} fill="none" stroke="#ff8fb0" strokeWidth="3" strokeLinecap="round"
             className="dial-arc"
             style={{ strokeDashoffset: C * (1 - Math.min(Math.max(stat.fraction, 0), 1)) }}
           />
@@ -60,7 +60,7 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
         className="grid-drift absolute inset-0 opacity-[0.1]"
         style={{
           backgroundImage:
-            "linear-gradient(#5bb8f5 1px, transparent 1px), linear-gradient(90deg, #5bb8f5 1px, transparent 1px)",
+            "linear-gradient(#ff8fb0 1px, transparent 1px), linear-gradient(90deg, #ff8fb0 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />
@@ -77,7 +77,7 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
       {/* animated flight path */}
       <div aria-hidden className="absolute right-6 top-16 hidden h-[300px] w-[600px] lg:block">
         <svg viewBox="0 0 600 300" className="h-full w-full">
-          <path d="M 0 260 C 150 40, 380 300, 600 30" fill="none" stroke="#5bb8f5" strokeOpacity="0.45" strokeWidth="1.5" className="flight-path" />
+          <path d="M 0 260 C 150 40, 380 300, 600 30" fill="none" stroke="#ff8fb0" strokeOpacity="0.45" strokeWidth="1.5" className="flight-path" />
         </svg>
         <div className="plane absolute left-0 top-0 text-sky-accent">
           <Plane className="h-6 w-6" />
