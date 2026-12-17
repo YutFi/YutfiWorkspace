@@ -11,8 +11,8 @@
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
-body { color: var(--color-ink); background: #fff; }
+html { scroll-behavior: smooth; background: #fff; }
+body { color: var(--color-ink); background: transparent; }
 section[id] { scroll-margin-top: 4.5rem; }
 
 @keyframes fade-up {
@@ -234,9 +234,42 @@ section[id] { scroll-margin-top: 4.5rem; }
   .type-caret { animation: none; }
 }
 
+/* ---------- live sunset background (pink to orange, looping) ---------- */
+/* A fixed layer behind the page. The colour band and the sun glow are moved with
+   transform and opacity only, so the browser animates them on the GPU. */
+.live-sunset {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: #ff7fb0;
+}
+.live-sunset::before {
+  content: ""; position: absolute; inset: -40%;
+  background: linear-gradient(115deg, #ff5fa2 0%, #ff7aa8 18%, #ff9a5a 40%, #ffb56b 56%, #ff6fb1 80%, #ff5fa2 100%);
+  will-change: transform;
+  animation: sunset-drift 22s ease-in-out infinite alternate;
+}
+.live-sunset::after {
+  content: ""; position: absolute; left: 50%; bottom: -35vmax; width: 110vmax; height: 110vmax;
+  margin-left: -55vmax; border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 226, 160, 0.6) 0%, rgba(255, 190, 120, 0.25) 35%, transparent 65%);
+  will-change: transform, opacity;
+  animation: sun-breathe 12s ease-in-out infinite alternate;
+}
+@keyframes sunset-drift {
+  from { transform: translate3d(-5%, -3%, 0) rotate(0deg); }
+  to { transform: translate3d(5%, 3%, 0) rotate(5deg); }
+}
+@keyframes sun-breathe {
+  from { opacity: 0.55; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-sunset::before, .live-sunset::after { animation: none; }
+}
+
 /* ---------- night flight (dark mode) ---------- */
-.dark { color-scheme: dark; }
-.dark body { background: #060f24; color: #d5dff2; }
+.dark { color-scheme: dark; background: #060f24; }
+.dark .live-sunset { opacity: 0.38; }
+.dark body { color: #d5dff2; }
 .dark main .bg-white { background-color: #0d1c3b; }
 .dark main .bg-slate-50\/70, .dark main .bg-slate-50 { background-color: #091730; }
 .dark main .bg-slate-100 { background-color: #14274d; }
