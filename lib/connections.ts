@@ -45,6 +45,22 @@ export const chains: { title: string; steps: Step[] }[] = [
     ],
   },
   {
+    title: "Shipment shortages",
+    steps: [
+      { label: "Short-shipment data" },
+      { label: "Short Shipment Tracker", projectId: "short-shipment-tracker" },
+      { label: "One-page PDF report" },
+    ],
+  },
+  {
+    title: "Shopfloor layout to TV operations: Valve",
+    steps: [
+      { label: "Shopfloor Layout", projectId: "shopfloor-layout" },
+      { label: "TV Operations", projectId: "ops-cell-board" },
+      { label: "Valve TV" },
+    ],
+  },
+  {
     title: "Shopfloor layout to TV operations: HEX",
     steps: [
       { label: "Shopfloor Layout", projectId: "shopfloor-layout" },
@@ -58,22 +74,6 @@ export const chains: { title: string; steps: Step[] }[] = [
       { label: "Shopfloor Layout", projectId: "shopfloor-layout" },
       { label: "TV Operations", projectId: "ops-cell-board" },
       { label: "ACM TV" },
-    ],
-  },
-  {
-    title: "Shopfloor layout to TV operations: Valve",
-    steps: [
-      { label: "Shopfloor Layout", projectId: "shopfloor-layout" },
-      { label: "TV Operations", projectId: "ops-cell-board" },
-      { label: "Valve TV" },
-    ],
-  },
-  {
-    title: "Shipment shortages",
-    steps: [
-      { label: "Short-shipment data" },
-      { label: "Short Shipment Tracker", projectId: "short-shipment-tracker" },
-      { label: "One-page PDF report" },
     ],
   },
 ];
