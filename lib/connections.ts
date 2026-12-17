@@ -53,27 +53,10 @@ export const chains: { title: string; steps: Step[] }[] = [
     ],
   },
   {
-    title: "Shopfloor layout to TV operations: Valve",
+    title: "Shopfloor layout to TV operations",
     steps: [
       { label: "Shopfloor Layout", projectId: "shopfloor-layout" },
-      { label: "TV Operations", projectId: "ops-cell-board" },
-      { label: "Valve TV" },
-    ],
-  },
-  {
-    title: "Shopfloor layout to TV operations: HEX",
-    steps: [
-      { label: "Shopfloor Layout", projectId: "shopfloor-layout" },
-      { label: "TV Operations", projectId: "ops-cell-board" },
-      { label: "HEX TV" },
-    ],
-  },
-  {
-    title: "Shopfloor layout to TV operations: ACM",
-    steps: [
-      { label: "Shopfloor Layout", projectId: "shopfloor-layout" },
-      { label: "TV Operations", projectId: "ops-cell-board" },
-      { label: "ACM TV" },
+      { label: "HEX, ACM and Valve TVs" },
     ],
   },
 ];
