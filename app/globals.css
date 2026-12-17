@@ -255,9 +255,9 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 .live-sunset::before {
   content: ""; position: absolute; inset: -40%;
-  background: linear-gradient(115deg, #9ccdf5 0%, #b9b0f2 16%, #e7a2d6 32%, #ff8fb0 48%, #ffa27a 66%, #ffb56b 80%, #9ccdf5 100%);
+  background: linear-gradient(115deg, #5fa8ef 0%, #8fb2f5 14%, #b9a3f2 30%, #e497d4 44%, #ff8fb0 56%, #ffa27a 72%, #ffb56b 84%, #5fa8ef 100%);
   will-change: transform;
-  animation: sunset-drift 22s ease-in-out infinite alternate;
+  animation: sunset-drift 14s ease-in-out infinite alternate;
 }
 .live-sunset::after {
   content: ""; position: absolute; left: 50%; bottom: -35vmax; width: 110vmax; height: 110vmax;
@@ -267,8 +267,8 @@ section[id] { scroll-margin-top: 4.5rem; }
   animation: sun-breathe 12s ease-in-out infinite alternate;
 }
 @keyframes sunset-drift {
-  from { transform: translate3d(-5%, -3%, 0) rotate(0deg); }
-  to { transform: translate3d(5%, 3%, 0) rotate(5deg); }
+  from { transform: translate3d(-10%, -6%, 0) rotate(-4deg); }
+  to { transform: translate3d(10%, 6%, 0) rotate(4deg); }
 }
 @keyframes sun-breathe {
   from { opacity: 0.55; transform: scale(0.96); }
