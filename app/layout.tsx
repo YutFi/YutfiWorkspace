@@ -18,7 +18,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="font-sans antialiased">
-        <div aria-hidden className="live-sunset" />
         {children}
         <noscript>
           <style>{".reveal{opacity:1!important;transform:none!important}.title-bar{width:3rem!important}"}</style>
