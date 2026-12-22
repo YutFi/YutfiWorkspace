@@ -29,6 +29,7 @@ export default function StatusBadge({ status }: { status: ProjectStatus }) {
   const glow = unfinished[status] ? " status-glow" : "";
   return (
     <span className={`rounded-full px-2.5 py-1 text-right text-xs font-medium leading-tight ${style[status]}${glow}`}>
+      {unfinished[status] && <span className={`status-live ${statusDot[status]}`} aria-hidden />}
       {status}
     </span>
   );

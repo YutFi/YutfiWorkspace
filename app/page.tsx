@@ -6,6 +6,7 @@ import Journey from "@/components/Journey";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import ScrollProgress from "@/components/ScrollProgress";
+import { HolidayAccentVar } from "@/components/HolidayTheme";
 import { getProjects } from "@/lib/projects";
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
 
   return (
     <>
+      <HolidayAccentVar />
       <ScrollProgress />
       <Header />
       <main>

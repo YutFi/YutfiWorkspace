@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Plane } from "lucide-react";
 
-/** Thin bar at the top of the page showing scroll progress. Also publishes --sy for parallax layers. */
+/** Thin bar at the top of the page showing scroll progress, with a plane riding it. Also publishes --sy for parallax layers. */
 export default function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
+  const planeRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -14,6 +16,7 @@ export default function ScrollProgress() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? window.scrollY / max : 0;
       if (ref.current) ref.current.style.transform = `scaleX(${p})`;
+      if (planeRef.current) planeRef.current.style.transform = `translate3d(${p * (window.innerWidth - 16)}px, 0, 0)`;
       if (!reduce) document.documentElement.style.setProperty("--sy", String(Math.min(window.scrollY, 900)));
     };
     const onScroll = () => {
@@ -29,5 +32,12 @@ export default function ScrollProgress() {
     };
   }, []);
 
-  return <div ref={ref} className="scroll-progress" aria-hidden />;
+  return (
+    <>
+      <div ref={ref} className="scroll-progress" aria-hidden />
+      <span ref={planeRef} className="scroll-plane" aria-hidden>
+        <Plane className="h-4 w-4 rotate-45" />
+      </span>
+    </>
+  );
 }
