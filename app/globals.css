@@ -295,8 +295,8 @@ html.modal-open { overflow: hidden; }
 .dark .project-modal { color: #d5dff2; }
 .dark .modal-panel { border-color: rgba(91, 184, 245, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7); }
 
-/* Airplane cursor: a small white plane with a navy outline. Text fields keep the text cursor. */
-* { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><path d='M12 1.5 L13.6 9 L22 13.2 L22 15.2 L13.6 12.6 L13.1 18.2 L15.6 20.2 L15.6 21.8 L12 20.9 L8.4 21.8 L8.4 20.2 L10.9 18.2 L10.4 12.6 L2 15.2 L2 13.2 L10.4 9 Z' fill='%23ffffff' stroke='%23061330' stroke-width='1' stroke-linejoin='round'/></svg>") 14 14, auto; }
+/* Airplane cursor: a white jet with a soft shadow and a sky-blue cockpit. The nose is the pointing tip. Text fields keep the text cursor. */
+* { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 2 C17.6 2 18.2 4 18.2 7 L18.2 12 L29 19 L29 21.5 L18.2 18.5 L18 25 L21 27.5 L21 29.5 L16 28.2 L11 29.5 L11 27.5 L14 25 L13.8 18.5 L3 21.5 L3 19 L13.8 12 L13.8 7 C13.8 4 14.4 2 16 2 Z' fill='rgba(6,19,48,0.35)' transform='translate(1 1.5)'/><path d='M16 2 C17.6 2 18.2 4 18.2 7 L18.2 12 L29 19 L29 21.5 L18.2 18.5 L18 25 L21 27.5 L21 29.5 L16 28.2 L11 29.5 L11 27.5 L14 25 L13.8 18.5 L3 21.5 L3 19 L13.8 12 L13.8 7 C13.8 4 14.4 2 16 2 Z' fill='%23ffffff' stroke='%23061330' stroke-width='1.1' stroke-linejoin='round'/><ellipse cx='16' cy='8.5' rx='1.7' ry='2.8' fill='%235bb8f5'/></svg>") 16 2, auto; }
 input, textarea, [contenteditable="true"] { cursor: text; }
 
 /* Airplane scrollbar: a dashed runway track and a sky-blue thumb with a small plane. Firefox gets the colours. */
