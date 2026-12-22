@@ -2,6 +2,7 @@ import { ArrowDown, Plane } from "lucide-react";
 import CountUp from "./CountUp";
 import HudReadout from "./HudReadout";
 import TodayReadout from "./TodayReadout";
+import { HolidayIcon, HolidayTint } from "./HolidayTheme";
 import TypedHeadline from "./TypedHeadline";
 import HeroSlideshow from "./HeroSlideshow";
 import { heroImages } from "@/lib/heroImages";
@@ -46,6 +47,9 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
     >
       {/* optional background photos (see data/hero-images.json) */}
       <HeroSlideshow images={heroImages} />
+
+      {/* holiday colour wash (empty on ordinary weeks) */}
+      <HolidayTint />
 
       {/* starfield, two depths with slow parallax */}
       <div aria-hidden className="parallax absolute inset-x-0 -top-10 h-[130%]" style={{ "--speed": 0.12 } as React.CSSProperties}>
@@ -103,7 +107,7 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
 
       <div className="relative mx-auto max-w-6xl px-5 py-24 sm:py-32">
         <div className="fade-up flex flex-wrap items-start justify-between gap-6">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-sky-accent">YutfiWorkspace</p>
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-sky-accent"><HolidayIcon />YutfiWorkspace</p>
           <TodayReadout />
         </div>
         <h1 className="fade-up mt-4 text-4xl font-semibold tracking-tight sm:text-6xl [animation-delay:100ms]">
