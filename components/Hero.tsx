@@ -116,14 +116,17 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
           ))}
         </div>
 
-        <div className="fade-up mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 [animation-delay:400ms]">
+        <div className="fade-up mt-10 [animation-delay:400ms]">
+          <TodayReadout />
+        </div>
+
+        <div className="fade-up mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 [animation-delay:400ms]">
           <a
             href="#projects"
             className="inline-flex items-center gap-2 rounded-md bg-sky-accent px-5 py-3 text-sm font-semibold text-navy-950 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lg"
           >
             View projects <ArrowDown className="bob h-4 w-4" aria-hidden />
           </a>
-          <TodayReadout />
           <HudReadout />
         </div>
       </div>
