@@ -88,6 +88,21 @@ export default function ProjectsGrid({ projects }: { projects: ResolvedProject[]
     };
   }, [projects]);
 
+  // A soft light follows the pointer across the hovered project card (sets --mx / --my on that card).
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function move(e: PointerEvent) {
+      if (!(e.target instanceof Element)) return;
+      const card = e.target.closest<HTMLElement>(".project-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }
+    document.addEventListener("pointermove", move, { passive: true });
+    return () => document.removeEventListener("pointermove", move);
+  }, []);
+
   return (
     <>
       <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

@@ -398,3 +398,79 @@ h1, h2, h3 { font-family: var(--font-display); }
   .status-live::after { animation: none; display: none; }
   .scroll-plane { transition: none; }
 }
+
+/* ---------- smooth, modern motion (only when reduced motion is not requested) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Sections blur into focus as they scroll in */
+  .reveal {
+    filter: blur(6px);
+    transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.8s ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible { filter: none; }
+
+  /* 2. Switching day and night mode fades the page colours instead of snapping */
+  body { transition: background-color 0.6s ease, color 0.6s ease; }
+
+  /* 3. A soft glow line under the header grows in as the page scrolls */
+  @supports (animation-timeline: scroll()) {
+    .site-header::after {
+      content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none;
+      background: linear-gradient(rgba(6, 19, 48, 0.4), transparent);
+      animation: header-glow linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
+    }
+  }
+  @keyframes header-glow { from { opacity: 0; } to { opacity: 1; } }
+
+  /* 4. Hero searchlight follows the pointer (--mx / --my set by PointerSpotlight) */
+  .hero-spot {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s ease;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(91, 184, 245, 0.18), transparent 65%);
+  }
+  #home:hover > .hero-spot { opacity: 1; }
+
+  /* 5. Project card light follows the pointer (--mx / --my set by ProjectsGrid) */
+  .project-card { isolation: isolate; }
+  .project-card::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    opacity: 0; transition: opacity 0.35s ease;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(91, 184, 245, 0.2), transparent 70%);
+  }
+  .project-card:hover::before { opacity: 1; }
+
+  /* 6. A light sheen sweeps across a card when it is hovered */
+  .project-card::after {
+    content: ""; position: absolute; top: -10%; bottom: -10%; left: -60%; width: 45%; z-index: -1; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-18deg);
+  }
+  .project-card:hover::after { animation: card-sheen 0.9s ease-out; }
+  @keyframes card-sheen { to { left: 130%; } }
+
+  /* 7. Tech tags pop in one after another as a card appears */
+  @keyframes tag-in { from { opacity: 0; transform: translateY(6px) scale(0.85); } }
+  .reveal.is-visible .tech-tag { animation: tag-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+  .reveal.is-visible .tech-tag:nth-child(2) { animation-delay: 70ms; }
+  .reveal.is-visible .tech-tag:nth-child(3) { animation-delay: 140ms; }
+  .reveal.is-visible .tech-tag:nth-child(4) { animation-delay: 210ms; }
+  .reveal.is-visible .tech-tag:nth-child(n+5) { animation-delay: 280ms; }
+
+  /* 8. Back-to-top button sends out a radar ping */
+  @keyframes radar-ping {
+    from { box-shadow: 0 0 0 0 rgba(91, 184, 245, 0.55); }
+    to { box-shadow: 0 0 0 16px rgba(91, 184, 245, 0); }
+  }
+  .to-top.is-shown { animation: radar-ping 2.4s ease-out infinite; }
+
+  /* 9. Footer GitHub link: its underline draws in on hover */
+  .footer-link {
+    padding-bottom: 2px; transition: background-size 0.4s ease-out, color 0.3s ease;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  }
+  .footer-link:hover { background-size: 100% 1px; }
+
+  /* 10. Project cards glow in the sky accent colour on hover */
+  .project-card:hover { box-shadow: 0 24px 48px -20px rgba(91, 184, 245, 0.5); }
+}

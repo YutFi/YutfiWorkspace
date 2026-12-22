@@ -11,7 +11,7 @@ export default function Footer() {
           href={site.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 transition-colors hover:text-sky-accent"
+          className="footer-link inline-flex items-center gap-2 hover:text-sky-accent"
         >
           <ExternalLink className="h-4 w-4" aria-hidden /> GitHub
         </a>
