@@ -21,16 +21,12 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 .fade-up { animation: fade-up 0.6s ease-out both; }
 
-/* Unfinished project status badges pulse so visitors notice the work is not done yet. */
-@keyframes status-glow {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 0%, transparent); }
-  50% { box-shadow: 0 0 14px 3px color-mix(in srgb, currentColor 45%, transparent); }
-}
-.status-glow { animation: status-glow 2.4s ease-in-out infinite; }
+/* Unfinished project status badges get a steady glow so visitors notice the work is not done yet. */
+.status-glow { box-shadow: 0 0 12px 2px color-mix(in srgb, currentColor 40%, transparent); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade-up, .status-glow { animation: none; }
+  .fade-up { animation: none; }
   * { transition-duration: 0.01ms !important; }
 }
 
