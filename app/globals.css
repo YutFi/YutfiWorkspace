@@ -26,6 +26,9 @@ section[id] { scroll-margin-top: 4.5rem; }
 /* Unfinished project status badges get a steady glow so visitors notice the work is not done yet. */
 .status-glow { box-shadow: 0 0 12px 2px color-mix(in srgb, currentColor 40%, transparent); }
 
+/* A flow link highlights its project card with a plain outline when motion is reduced (the glow is skipped). */
+.project-flash-static { outline: 3px solid var(--color-sky-accent); outline-offset: 4px; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade-up { animation: none; }
