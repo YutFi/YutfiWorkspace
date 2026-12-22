@@ -298,3 +298,22 @@ html.modal-open { overflow: hidden; }
 }
 .dark .project-modal { color: #d5dff2; }
 .dark .modal-panel { border-color: rgba(91, 184, 245, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7); }
+
+/* Airplane cursor: a small white plane with a navy outline. Text fields keep the text cursor. */
+* { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><path d='M12 1.5 L13.6 9 L22 13.2 L22 15.2 L13.6 12.6 L13.1 18.2 L15.6 20.2 L15.6 21.8 L12 20.9 L8.4 21.8 L8.4 20.2 L10.9 18.2 L10.4 12.6 L2 15.2 L2 13.2 L10.4 9 Z' fill='%23ffffff' stroke='%23061330' stroke-width='1' stroke-linejoin='round'/></svg>") 14 14, auto; }
+input, textarea, [contenteditable="true"] { cursor: text; }
+
+/* Airplane scrollbar: a dashed runway track and a sky-blue thumb with a small plane. Firefox gets the colours. */
+html { scrollbar-width: thin; scrollbar-color: #5bb8f5 #0a1f44; }
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: repeating-linear-gradient(180deg, #0a1f44 0 10px, #12306b 10px 12px); border-left: 1px solid rgba(91, 184, 245, 0.25); }
+::-webkit-scrollbar-thumb {
+  background: #5bb8f5 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'><path d='M12 1.5 L13.6 9 L22 13.2 L22 15.2 L13.6 12.6 L13.1 18.2 L15.6 20.2 L15.6 21.8 L12 20.9 L8.4 21.8 L8.4 20.2 L10.9 18.2 L10.4 12.6 L2 15.2 L2 13.2 L10.4 9 Z' fill='%23061330'/></svg>") center / 10px 10px no-repeat;
+  border-radius: 8px; border: 3px solid #0a1f44;
+}
+::-webkit-scrollbar-thumb:hover { background-color: #ffffff; }
+
+/* Snowflakes for Christmas week (see components/HolidayTheme.tsx). */
+.snowflake { position: absolute; top: -12px; border-radius: 50%; background: #ffffff; opacity: 0.85; box-shadow: 0 0 4px rgba(255, 255, 255, 0.6); animation-name: snow-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes snow-fall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--drift, 0px), 110vh, 0); } }
+@media (prefers-reduced-motion: reduce) { .snowflake { display: none; } }
