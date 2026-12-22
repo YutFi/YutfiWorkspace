@@ -154,7 +154,7 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
 
       <ul className="mt-4 flex h-6 flex-nowrap gap-1.5 overflow-hidden">
         {shownTech.map((t) => (
-          <li key={t} className="whitespace-nowrap rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{t}</li>
+          <li key={t} className="tech-tag whitespace-nowrap rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{t}</li>
         ))}
         {moreTech > 0 && (
           <li className="whitespace-nowrap rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-500">+{moreTech}</li>
@@ -244,7 +244,7 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
             {project.tech.length > 3 && (
               <ul className="mt-4 flex flex-wrap gap-1.5">
                 {project.tech.map((t) => (
-                  <li key={t} className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{t}</li>
+                  <li key={t} className="tech-tag rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{t}</li>
                 ))}
               </ul>
             )}
