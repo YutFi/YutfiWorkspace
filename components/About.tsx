@@ -1,6 +1,8 @@
-import { Workflow, ChartNoAxesCombined, MonitorPlay } from "lucide-react";
+import { Workflow, ChartNoAxesCombined, MonitorPlay, Radar } from "lucide-react";
 import Reveal from "./Reveal";
+import RouteBackdrop from "./RouteBackdrop";
 import SectionDivider from "./SectionDivider";
+import SectionHeading from "./SectionHeading";
 
 const pillars = [
   {
@@ -22,13 +24,11 @@ const pillars = [
 
 export default function About() {
   return (
-    <section id="about" className="pb-20 pt-12">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="about" className="blueprint relative overflow-hidden pb-20 pt-12">
+      <RouteBackdrop />
+      <div className="relative mx-auto max-w-6xl px-5">
         <div className="mb-14"><SectionDivider /></div>
-        <Reveal>
-          <h2 className="text-3xl font-semibold tracking-tight text-navy-900">About</h2>
-          <div className="title-bar mt-2 h-1 rounded bg-sky-accent" />
-        </Reveal>
+        <SectionHeading index="03" label="About" icon={Radar} />
 
         <Reveal className="mt-8 max-w-3xl">
           <p className="leading-relaxed text-ink/80">
@@ -39,21 +39,24 @@ export default function About() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <Reveal className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
+          <span className="route-line" aria-hidden />
           {pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 120} from={i === 0 ? "left" : i === 2 ? "right" : "bottom"} className="h-full">
-              <div className="h-full rounded-xl border border-navy-900/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-accent hover:shadow-lg">
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-sky-soft text-navy-800">
-                  <p.icon className="h-5 w-5" aria-hidden />
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-navy-900">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/75">{p.text}</p>
-              </div>
-            </Reveal>
+            <div
+              key={p.title}
+              className="waypoint relative flex flex-col items-start md:items-center md:text-center"
+              style={{ "--i": i } as React.CSSProperties}
+            >
+              <span className="waypoint-node">
+                <p.icon className="h-6 w-6" aria-hidden />
+              </span>
+              <h3 className="mt-5 text-lg font-semibold text-navy-900">{p.title}</h3>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink/75">{p.text}</p>
+            </div>
           ))}
-        </div>
+        </Reveal>
 
-        <Reveal className="mt-10">
+        <Reveal className="mt-14">
           <div className="rounded-xl bg-sky-soft p-6 text-sm leading-relaxed text-ink/80">
             <h3 className="font-semibold text-navy-900">How to open a project&apos;s files</h3>
             <p className="mt-2">

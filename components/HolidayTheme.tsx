@@ -97,3 +97,14 @@ export function Snowfall() {
     </div>
   );
 }
+
+/** Sets --holiday on <html> so decorative accents (section marks, bars, the scroll plane) take the holiday colour. Sky blue on ordinary weeks. */
+export function HolidayAccentVar() {
+  const holiday = useActiveHoliday();
+  useEffect(() => {
+    const root = document.documentElement;
+    if (holiday) root.style.setProperty("--holiday", THEMES[holiday.theme].accent);
+    else root.style.removeProperty("--holiday");
+  }, [holiday]);
+  return null;
+}
