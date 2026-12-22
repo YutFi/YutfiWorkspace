@@ -1,6 +1,7 @@
 import { ArrowDown, Plane } from "lucide-react";
 import CountUp from "./CountUp";
 import HudReadout from "./HudReadout";
+import TodayReadout from "./TodayReadout";
 import TypedHeadline from "./TypedHeadline";
 import HeroSlideshow from "./HeroSlideshow";
 import { heroImages } from "@/lib/heroImages";
@@ -122,6 +123,7 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
           >
             View projects <ArrowDown className="bob h-4 w-4" aria-hidden />
           </a>
+          <TodayReadout />
           <HudReadout />
         </div>
       </div>
