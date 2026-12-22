@@ -7,6 +7,14 @@ import { canonicalTool } from "@/lib/skills";
 import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
 
+// Glow around a card that fades out over about three seconds.
+const PROJECT_FLASH: Keyframe[] = [
+  { boxShadow: "0 0 0 0 rgba(91,184,245,0)" },
+  { boxShadow: "0 0 0 4px rgba(91,184,245,0.6), 0 0 32px 8px rgba(91,184,245,0.55)", offset: 0.15 },
+  { boxShadow: "0 0 0 4px rgba(91,184,245,0.3), 0 0 20px 4px rgba(91,184,245,0.25)", offset: 0.5 },
+  { boxShadow: "0 0 0 0 rgba(91,184,245,0)" },
+];
+
 export default function ProjectsGrid({ projects }: { projects: ResolvedProject[] }) {
   const [query, setQuery] = useState("");
   const [tool, setTool] = useState<string | null>(null);
@@ -34,17 +42,50 @@ export default function ProjectsGrid({ projects }: { projects: ResolvedProject[]
     setTool(null);
   };
 
-  // A link such as a skill chip jumps to a card that may be filtered out: reset filters first.
+  // A link such as a skill chip or a flow step may point at a card that is filtered out: reset filters first,
+  // then scroll to the card and highlight it.
   useEffect(() => {
+    function focusCard(id: string) {
+      clear();
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        if (reduce) {
+          // No motion: hold a plain outline for a few seconds instead of the glow.
+          el.classList.add("project-flash-static");
+          setTimeout(() => el.classList.remove("project-flash-static"), 3000);
+          return;
+        }
+        // Start the glow once the scroll has settled, so it does not fade out while the card is still off screen.
+        let started = false;
+        const glow = () => {
+          if (started) return;
+          started = true;
+          window.removeEventListener("scrollend", glow);
+          el.getAnimations().forEach((a) => a.cancel());
+          el.animate(PROJECT_FLASH, { duration: 3200, easing: "ease-out" });
+        };
+        window.addEventListener("scrollend", glow);
+        setTimeout(glow, 1200);
+      }, 60);
+    }
+
     function onHash() {
       const id = window.location.hash.slice(1);
-      if (id && projects.some((p) => p.id === id)) {
-        clear();
-        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-      }
+      if (id && projects.some((p) => p.id === id)) focusCard(id);
+    }
+    function onFocus(e: Event) {
+      const id = (e as CustomEvent<string>).detail;
+      if (projects.some((p) => p.id === id)) focusCard(id);
     }
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    window.addEventListener("project-focus", onFocus);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("project-focus", onFocus);
+    };
   }, [projects]);
 
   return (
@@ -101,7 +142,7 @@ export default function ProjectsGrid({ projects }: { projects: ResolvedProject[]
       ) : (
         <div className="mt-6 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((p, i) => (
-            <div key={p.id} id={p.id} className="scroll-mt-24">
+            <div key={p.id} id={p.id} className="scroll-mt-24 rounded-xl">
               <Reveal delay={(i % 3) * 110}>
                 <ProjectCard project={p} />
               </Reveal>

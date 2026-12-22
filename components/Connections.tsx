@@ -1,8 +1,24 @@
+"use client";
+
+import type { MouseEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { chains } from "@/lib/connections";
 import type { ResolvedProject } from "@/lib/projects";
 import Reveal from "./Reveal";
 import { statusDot } from "./StatusBadge";
+
+/** A tool link in a flow: keeps the #hash in the address bar, then asks ProjectsGrid to scroll to and highlight its card. */
+function focusLink(id: string) {
+  return {
+    href: `#${id}`,
+    onClick: (e: MouseEvent<HTMLAnchorElement>) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      history.pushState(null, "", `#${id}`);
+      window.dispatchEvent(new CustomEvent<string>("project-focus", { detail: id }));
+    },
+  };
+}
 
 export default function Connections({ projects }: { projects: ResolvedProject[] }) {
   const byId = new Map(projects.map((p) => [p.id, p]));
@@ -38,7 +54,7 @@ export default function Connections({ projects }: { projects: ResolvedProject[] 
                             x.project ? (
                               <a
                                 key={x.projectId}
-                                href={`#${x.projectId}`}
+                                {...focusLink(x.projectId)}
                                 className="flex items-center gap-2 rounded-md bg-navy-900 px-3 py-2 text-sm font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-navy-700"
                               >
                                 {x.project.status && (
@@ -53,7 +69,7 @@ export default function Connections({ projects }: { projects: ResolvedProject[] 
                         </div>
                       ) : project ? (
                         <a
-                          href={`#${project.id}`}
+                          {...focusLink(project.id)}
                           className="flex items-center gap-2 rounded-lg bg-navy-900 px-3 py-2 text-sm font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-navy-700"
                         >
                           {project.status && (
