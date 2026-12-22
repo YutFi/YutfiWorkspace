@@ -16,9 +16,19 @@ export const statusDot: Record<ProjectStatus, string> = {
   "Needs review": "bg-orange-500",
 };
 
+// Statuses that mean the work is not finished yet. These badges glow to draw attention.
+const unfinished: Record<ProjectStatus, boolean> = {
+  Ongoing: true,
+  Completed: false,
+  "Completed but open for issue": false,
+  "Still in review": true,
+  "Needs review": true,
+};
+
 export default function StatusBadge({ status }: { status: ProjectStatus }) {
+  const glow = unfinished[status] ? " status-glow" : "";
   return (
-    <span className={`rounded-full px-2.5 py-1 text-right text-xs font-medium leading-tight ${style[status]}`}>
+    <span className={`rounded-full px-2.5 py-1 text-right text-xs font-medium leading-tight ${style[status]}${glow}`}>
       {status}
     </span>
   );
