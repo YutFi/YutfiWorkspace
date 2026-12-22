@@ -2,7 +2,7 @@ import { ArrowDown, Plane } from "lucide-react";
 import CountUp from "./CountUp";
 import HudReadout from "./HudReadout";
 import TodayReadout from "./TodayReadout";
-import { HolidayIcon, HolidayTint } from "./HolidayTheme";
+import { HolidayArt, HolidayIcon, HolidayTint, Snowfall } from "./HolidayTheme";
 import TypedHeadline from "./TypedHeadline";
 import HeroSlideshow from "./HeroSlideshow";
 import { heroImages } from "@/lib/heroImages";
@@ -50,6 +50,8 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
 
       {/* holiday colour wash (empty on ordinary weeks) */}
       <HolidayTint />
+      <Snowfall />
+      <HolidayArt />
 
       {/* starfield, two depths with slow parallax */}
       <div aria-hidden className="parallax absolute inset-x-0 -top-10 h-[130%]" style={{ "--speed": 0.12 } as React.CSSProperties}>

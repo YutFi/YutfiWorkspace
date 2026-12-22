@@ -59,3 +59,77 @@ export function HolidayTint() {
     />
   );
 }
+
+/** Holiday artwork, drawn as SVG. Only the holidays listed here get a picture; the rest keep the icon. */
+export function HolidayArt() {
+  const holiday = useActiveHoliday();
+  if (!holiday) return null;
+  if (holiday.theme === "aidilfitri") return <Ketupat />;
+  if (holiday.theme === "nuzul") return <QuranBook />;
+  return null;
+}
+
+function Ketupat() {
+  // Ketupat: a woven rice cake hung from a string, the traditional Hari Raya symbol.
+  return (
+    <svg viewBox="0 0 120 150" aria-hidden className="holiday-art pointer-events-none absolute bottom-10 right-6 w-24 sm:w-32">
+      <line x1="60" y1="0" x2="60" y2="22" stroke="#bbf7d0" strokeWidth="2" />
+      <polygon points="60,22 100,64 60,106 20,64" fill="#ecfccb" stroke="#65a30d" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M40 43 L80 85 M80 43 L40 85 M60 22 L60 106 M20 64 L100 64" stroke="#84cc16" strokeWidth="2" opacity="0.7" />
+      <path d="M20 64 L60 22 L100 64 L60 106 Z" fill="none" stroke="#65a30d" strokeWidth="1.5" />
+      <line x1="60" y1="106" x2="60" y2="140" stroke="#bbf7d0" strokeWidth="2" />
+      <polygon points="60,140 66,146 60,150 54,146" fill="#86efac" />
+    </svg>
+  );
+}
+
+function QuranBook() {
+  // The Quran, an open book, with a crescent and star for Nuzul Al-Quran.
+  return (
+    <svg viewBox="0 0 120 120" aria-hidden className="holiday-art pointer-events-none absolute bottom-10 right-6 w-24 sm:w-32">
+      <path d="M60 40 Q40 30 12 38 L12 98 Q40 90 60 100 Z" fill="#fef3c7" stroke="#d97706" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M60 40 Q80 30 108 38 L108 98 Q80 90 60 100 Z" fill="#fef3c7" stroke="#d97706" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M18 52 L52 58 M18 64 L52 70 M18 76 L52 82 M68 58 L102 52 M68 70 L102 64 M68 82 L102 76" stroke="#d97706" strokeWidth="1.2" opacity="0.55" />
+      <path d="M52 6 a 11 11 0 1 0 0 22 a 9 9 0 1 1 0 -22 Z" fill="#fde68a" />
+      <path d="M86 10 l 2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7 Z" fill="#fde68a" />
+    </svg>
+  );
+}
+
+/** Falling snowflakes for Christmas week. Stops when the user prefers reduced motion (see globals.css). */
+export function Snowfall() {
+  const holiday = useActiveHoliday();
+  const [flakes, setFlakes] = useState<{ left: number; size: number; delay: number; duration: number; drift: number }[]>([]);
+
+  useEffect(() => {
+    setFlakes(
+      Array.from({ length: 40 }, () => ({
+        left: Math.random() * 100,
+        size: 3 + Math.random() * 5,
+        delay: -Math.random() * 12,
+        duration: 9 + Math.random() * 9,
+        drift: (Math.random() - 0.5) * 60,
+      })),
+    );
+  }, []);
+
+  if (!holiday || holiday.theme !== "christmas") return null;
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {flakes.map((f, i) => (
+        <span
+          key={i}
+          className="snowflake"
+          style={{
+            left: `${f.left}%`,
+            width: f.size,
+            height: f.size,
+            animationDelay: `${f.delay}s`,
+            animationDuration: `${f.duration}s`,
+            ["--drift" as string]: `${f.drift}px`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
