@@ -41,7 +41,7 @@ export default function About() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 120} className="h-full">
+            <Reveal key={p.title} delay={i * 120} from={i === 0 ? "left" : i === 2 ? "right" : "bottom"} className="h-full">
               <div className="h-full rounded-xl border border-navy-900/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-accent hover:shadow-lg">
                 <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-sky-soft text-navy-800">
                   <p.icon className="h-5 w-5" aria-hidden />

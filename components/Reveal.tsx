@@ -12,7 +12,7 @@ export default function Reveal({
   children: ReactNode;
   delay?: number;
   className?: string;
-  from?: "bottom" | "left";
+  from?: "bottom" | "left" | "right";
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -40,7 +40,7 @@ export default function Reveal({
   return (
     <div
       ref={ref}
-      className={`reveal ${from === "left" ? "reveal-left" : ""} ${visible ? "is-visible" : ""} ${className}`}
+      className={`reveal ${from === "left" ? "reveal-left" : from === "right" ? "reveal-right" : ""} ${visible ? "is-visible" : ""} ${className}`}
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
     >
       {children}

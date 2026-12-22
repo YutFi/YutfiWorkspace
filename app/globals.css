@@ -40,6 +40,8 @@ section[id] { scroll-margin-top: 4.5rem; }
 .reveal.is-visible { opacity: 1; transform: none; }
 .reveal-left { transform: translateX(-24px); }
 .reveal-left.is-visible { transform: none; }
+.reveal-right { transform: translateX(24px); }
+.reveal-right.is-visible { transform: none; }
 
 /* underline under section titles grows when revealed */
 .title-bar { width: 0; transition: width 0.8s ease-out 0.2s; }
@@ -103,7 +105,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal-left { opacity: 1; transform: none; transition: none; }
+  .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; transition: none; }
   .title-bar { width: 3rem; transition: none; }
   .details-panel { transition: none !important; }
   .orb-a, .orb-b, .grid-drift, .flight-path, .plane, .text-shimmer, .bob, .pop { animation: none; }
