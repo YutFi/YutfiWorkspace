@@ -5,6 +5,7 @@ import TodayReadout from "./TodayReadout";
 import { HolidayIcon, HolidayTint, Snowfall } from "./HolidayTheme";
 import TypedHeadline from "./TypedHeadline";
 import HeroSlideshow from "./HeroSlideshow";
+import PointerSpotlight from "./PointerSpotlight";
 import { heroImages } from "@/lib/heroImages";
 
 export interface HeroStat {
@@ -45,6 +46,9 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
       id="home"
       className="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 text-white"
     >
+      {/* searchlight that follows the pointer */}
+      <PointerSpotlight />
+
       {/* optional background photos (see data/hero-images.json) */}
       <HeroSlideshow images={heroImages} />
 
