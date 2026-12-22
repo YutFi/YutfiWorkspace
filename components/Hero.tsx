@@ -102,7 +102,10 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
       <span aria-hidden className="hud-corner bottom-5 right-5 border-b border-r" />
 
       <div className="relative mx-auto max-w-6xl px-5 py-24 sm:py-32">
-        <p className="fade-up text-sm font-medium uppercase tracking-[0.2em] text-sky-accent">YutfiWorkspace</p>
+        <div className="fade-up flex flex-wrap items-start justify-between gap-6">
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-sky-accent">YutfiWorkspace</p>
+          <TodayReadout />
+        </div>
         <h1 className="fade-up mt-4 text-4xl font-semibold tracking-tight sm:text-6xl [animation-delay:100ms]">
           <span className="text-shimmer"><TypedHeadline text="My Project Workspace" /></span>
         </h1>
@@ -116,11 +119,7 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
           ))}
         </div>
 
-        <div className="fade-up mt-10 [animation-delay:400ms]">
-          <TodayReadout />
-        </div>
-
-        <div className="fade-up mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 [animation-delay:400ms]">
+        <div className="fade-up mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 [animation-delay:400ms]">
           <a
             href="#projects"
             className="inline-flex items-center gap-2 rounded-md bg-sky-accent px-5 py-3 text-sm font-semibold text-navy-950 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lg"
