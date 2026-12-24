@@ -6,6 +6,7 @@ import { HolidayIcon, HolidayTint, Snowfall } from "./HolidayTheme";
 import TypedHeadline from "./TypedHeadline";
 import HeroSlideshow from "./HeroSlideshow";
 import PointerSpotlight from "./PointerSpotlight";
+import HeroProgress from "./HeroProgress";
 import { heroImages } from "@/lib/heroImages";
 
 export interface HeroStat {
@@ -52,13 +53,16 @@ export default function Hero({
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 text-white"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 text-white"
     >
-      {/* searchlight that follows the pointer */}
+      {/* searchlight that follows the pointer, and the scroll position that drives the cover's depth */}
       <PointerSpotlight />
+      <HeroProgress />
 
-      {/* optional background photos (see data/hero-images.json) */}
-      <HeroSlideshow images={heroImages} />
+      {/* background photos (see data/hero-images.json) drift slower than the text as you scroll */}
+      <div className="hero-bg absolute inset-0">
+        <HeroSlideshow images={heroImages} />
+      </div>
 
       {/* holiday colour wash (empty on ordinary weeks) */}
       <HolidayTint />
@@ -118,7 +122,8 @@ export default function Hero({
       <span aria-hidden className="hud-corner bottom-5 left-5 border-b border-l" />
       <span aria-hidden className="hud-corner bottom-5 right-5 border-b border-r" />
 
-      <div className="relative mx-auto max-w-6xl px-5 py-24 sm:py-32">
+      <div className="relative flex flex-1 items-center">
+      <div className="hero-depth relative mx-auto w-full max-w-6xl px-5 py-20 sm:py-24">
         <div className="fade-up flex flex-wrap items-start justify-between gap-6">
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-sky-accent"><HolidayIcon />YutfiWorkspace</p>
           <TodayReadout />
@@ -187,6 +192,26 @@ export default function Hero({
             </div>
           </div>
         )}
+      </div>
+      </div>
+
+      {/* scroll cue: fades out as soon as you start to scroll */}
+      <a
+        href="#projects"
+        aria-label="Scroll to projects"
+        className="hero-cue absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em]"
+      >
+        Scroll
+        <span aria-hidden className="hero-cue-track relative h-7 w-4 rounded-full border">
+          <span className="scroll-dot absolute left-1/2 top-1.5 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-sky-accent" />
+        </span>
+      </a>
+
+      {/* wavy lower edge that drifts sideways and leads into the light Projects section */}
+      <div aria-hidden className="hero-wave pointer-events-none absolute inset-x-0 bottom-0 h-16 overflow-hidden sm:h-24">
+        <svg viewBox="0 0 2880 120" preserveAspectRatio="none" className="h-full w-[200%] max-w-none">
+          <path d="M0 60 C240 0 480 120 720 60 S1200 0 1440 60 C1680 0 1920 120 2160 60 S2640 0 2880 60 L2880 120 L0 120 Z" />
+        </svg>
       </div>
     </section>
   );
