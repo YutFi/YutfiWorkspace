@@ -1,0 +1,6 @@
+{
+  "backupUrl": "https://YOUR-SHAREPOINT-FOLDER-LINK",
+  "reports": [
+    { "label": "Report name", "url": "https://YOUR-SHAREPOINT-DOCUMENT-LINK" }
+  ]
+}

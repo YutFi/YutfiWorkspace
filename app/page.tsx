@@ -7,10 +7,12 @@ import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import ScrollProgress from "@/components/ScrollProgress";
 import { HolidayAccentVar } from "@/components/HolidayTheme";
-import { getProjects } from "@/lib/projects";
+import { getBackupUrl, getProjects, getReports } from "@/lib/projects";
 
 export default function Home() {
   const projects = getProjects();
+  const backupUrl = getBackupUrl();
+  const reports = getReports();
   const tools = new Set(projects.flatMap((p) => p.tech));
   const completed = projects.filter((p) => p.status?.startsWith("Completed")).length;
   const stats = [
@@ -26,8 +28,8 @@ export default function Home() {
       <ScrollProgress />
       <Header />
       <main>
-        <Hero stats={stats} />
-        <Projects projects={projects} />
+        <Hero stats={stats} reports={reports} />
+        <Projects projects={projects} backupUrl={backupUrl} />
         <Journey projects={projects} />
         <About />
       </main>
