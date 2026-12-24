@@ -220,7 +220,7 @@ export const projects: Project[] = [
     ],
     tech: ["Excel VBA"],
     icon: "package",
-    status: "Still in review",
+    status: "Completed",
     root: "network",
     path: "Projects\\Short_Shipment_Tracker",
     locations: [{ label: "Macros", file: "Short Shipment Report (13-11-26).xlsm", path: "Projects\\Short_Shipment_Tracker" }],
