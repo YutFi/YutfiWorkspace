@@ -254,7 +254,7 @@ interface LocalOverride {
   projects?: Record<string, { root?: RootKey; path?: string; locations?: string[] }>;
 }
 
-/** Private links (SharePoint). Kept in git-ignored data/links.local.json, so they never reach the committed repo or the public build. */
+/** SharePoint links (backup folder and reports), read from data/links.json. */
 interface LocalLinks {
   /** Link to the backup folder that holds all project files (opened in a new tab). */
   backupUrl?: string;
@@ -263,11 +263,11 @@ interface LocalLinks {
 }
 
 function loadLinks(): LocalLinks {
-  const file = path.join(process.cwd(), "data", "links.local.json");
+  const file = path.join(process.cwd(), "data", "links.json");
   try {
     return JSON.parse(fs.readFileSync(file, "utf8")) as LocalLinks;
   } catch {
-    return {}; // no private links file: the link buttons are not shown
+    return {}; // no links file: the link buttons are not shown
   }
 }
 
@@ -314,13 +314,13 @@ export function officeOpenUri(winPath: string): string | undefined {
   return scheme ? `${scheme}:ofe|u|${toFileUrl(winPath)}` : undefined;
 }
 
-/** Runs at build time only (server side). Undefined when no backupUrl is set in data/links.local.json. */
+/** Runs at build time only (server side). Undefined when no backupUrl is set in data/links.json. */
 export function getBackupUrl(): string | undefined {
   const url = loadLinks().backupUrl?.trim();
   return url ? url : undefined;
 }
 
-/** Runs at build time only (server side). Empty when no reports are set in data/links.local.json. */
+/** Runs at build time only (server side). Empty when no reports are set in data/links.json. */
 export function getReports(): { label: string; url: string }[] {
   return (loadLinks().reports ?? []).filter((r) => r.label && r.url);
 }
