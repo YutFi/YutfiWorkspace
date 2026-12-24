@@ -484,7 +484,6 @@ h1, h2, h3 { font-family: var(--font-display); }
 .hero-depth {
   opacity: calc(1 - var(--hp, 0) * 1.6);
   transform: translate3d(0, calc(var(--hp, 0) * -14vh), 0) scale(calc(1 - var(--hp, 0) * 0.06));
-  filter: blur(calc(var(--hp, 0) * 8px));
   will-change: transform, opacity, filter;
 }
 /* scroll cue sits in the light wave strip at the bottom of the cover, so it never covers the content */
@@ -511,4 +510,84 @@ h1, h2, h3 { font-family: var(--font-display); }
 @media (prefers-reduced-motion: reduce) {
   .hero-bg, .hero-depth { transform: none; filter: none; opacity: 1; will-change: auto; }
   .scroll-dot, .hero-wave svg { animation: none; }
+}
+
+/* ---------- hero: smoother depth, bokeh and first-load splash ---------- */
+/* The photo overlaps the cover's edges, so the parallax never shows a gap at the top. */
+.hero-bg { top: -10%; bottom: -10%; }
+
+/* Bokeh: soft discs that drift slowly. "far" moves a little on scroll, "near" moves more. */
+.bokeh-far { transform: translate3d(0, calc(var(--hp, 0) * -18vh), 0); will-change: transform; }
+.bokeh-near { transform: translate3d(0, calc(var(--hp, 0) * -45vh), 0); will-change: transform; }
+.bokeh-dot {
+  position: absolute; border-radius: 9999px; filter: blur(6px); will-change: transform;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.07) 50%, rgba(91, 184, 245, 0.04) 75%, transparent 80%);
+  animation-name: bokeh-drift; animation-timing-function: ease-in-out; animation-iteration-count: infinite;
+}
+.bokeh-tone-1 { background: radial-gradient(circle at 35% 35%, rgba(160, 215, 255, 0.55), rgba(91, 184, 245, 0.14) 50%, transparent 72%); }
+.bokeh-tone-2 { background: radial-gradient(circle at 35% 35%, rgba(255, 236, 200, 0.4), rgba(255, 255, 255, 0.08) 50%, transparent 72%); }
+@keyframes bokeh-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(32px, -42px, 0) scale(1.08); }
+  66% { transform: translate3d(-26px, 22px, 0) scale(0.94); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+
+/* First-load splash: a navy overlay that flies the plane along the route, spells the name, fills a bar, then lifts away. */
+.splash { display: none; }
+.splash-on .splash {
+  position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; color: #fff; background: radial-gradient(circle at 50% 40%, #12306b 0%, #061330 70%);
+}
+.splash[data-leaving="true"] { animation: splash-lift 0.85s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+@keyframes splash-lift { to { transform: translateY(-100%); } }
+.splash-stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.splash-route { position: relative; width: 600px; height: 300px; flex-shrink: 0; }
+@media (max-width: 640px) { .splash-route { transform: scale(0.6); margin: -60px 0; } }
+.splash-trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.splash-trail path {
+  fill: none; stroke: #5bb8f5; stroke-width: 2; stroke-linecap: round; stroke-opacity: 0.75;
+  stroke-dasharray: 100; stroke-dashoffset: 100; animation: splash-trail 2s cubic-bezier(0.5, 0, 0.3, 1) 0.15s forwards;
+}
+@keyframes splash-trail { to { stroke-dashoffset: 0; } }
+.splash-plane {
+  position: absolute; left: 0; top: 0; width: 28px; height: 28px; color: #bfe4ff;
+  offset-path: path("M 0 260 C 150 40, 380 300, 600 30"); offset-rotate: auto 45deg;
+  animation: splash-fly 2s cubic-bezier(0.5, 0, 0.3, 1) 0.15s both;
+}
+@keyframes splash-fly { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 100% { offset-distance: 100%; opacity: 1; } }
+.splash-name { display: flex; margin-top: 0.5rem; font-family: var(--font-display); font-size: clamp(2.25rem, 7vw, 4.5rem); font-weight: 600; letter-spacing: -0.02em; perspective: 600px; }
+.splash-name span {
+  display: inline-block; opacity: 0; transform: translateY(40px) rotateX(-80deg);
+  animation: splash-letter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--i) * 55ms + 700ms);
+}
+.splash-name span:nth-child(n+6) { color: #7cc8fb; }
+@keyframes splash-letter { to { opacity: 1; transform: none; } }
+.splash-tag {
+  margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7); opacity: 0; animation: splash-fade 0.8s ease-out 1.5s forwards;
+}
+@keyframes splash-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.splash-bar { margin-top: 2rem; width: 220px; height: 2px; border-radius: 9999px; background: rgba(91, 184, 245, 0.2); overflow: hidden; }
+.splash-bar span {
+  display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, #1b4189, #5bb8f5, #fff); animation: splash-bar 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+@keyframes splash-bar { to { transform: scaleX(1); } }
+.splash-skip {
+  position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 1; padding: 0.4rem 0.9rem; border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25); background: transparent; color: rgba(255, 255, 255, 0.6);
+  font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+}
+.splash-skip:hover, .splash-skip:focus-visible { color: #fff; border-color: #5bb8f5; outline: none; }
+
+/* The hero waits behind the splash: its entrance and ambient animations hold until the overlay lifts. */
+.splash-on #home * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash, .splash-on .splash { display: none !important; }
+  .bokeh-dot { animation: none; }
+  .bokeh-far, .bokeh-near { transform: none; }
+  .hero-depth { filter: none; }
 }
