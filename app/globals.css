@@ -477,17 +477,10 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 /* ---------- full-page cover: scroll-linked depth ---------- */
 /* components/HeroProgress.tsx sets --hp on #home: 0 while the cover fills the screen, 1 once it has scrolled away. */
-.hero-bg {
-  transform: translate3d(0, calc(var(--hp, 0) * 22vh), 0) scale(calc(1 + var(--hp, 0) * 0.12));
-  will-change: transform;
-}
-.hero-depth {
-  opacity: calc(1 - var(--hp, 0) * 1.6);
-  transform: translate3d(0, calc(var(--hp, 0) * -14vh), 0) scale(calc(1 - var(--hp, 0) * 0.06));
-  will-change: transform, opacity, filter;
-}
+.hero-bg { will-change: transform; }
+.hero-depth { will-change: transform, opacity; }
 /* scroll cue sits in the light wave strip at the bottom of the cover, so it never covers the content */
-.hero-cue { color: #1b4189; opacity: calc(1 - var(--hp, 0) * 5); }
+.hero-cue { color: #1b4189; }
 .hero-cue-track { border-color: rgba(27, 65, 137, 0.45); }
 .dark .hero-cue { color: #cfe6ff; }
 .dark .hero-cue-track { border-color: rgba(124, 200, 251, 0.5); }
@@ -517,8 +510,8 @@ h1, h2, h3 { font-family: var(--font-display); }
 .hero-bg { top: -10%; bottom: -10%; }
 
 /* Bokeh: soft discs that drift slowly. "far" moves a little on scroll, "near" moves more. */
-.bokeh-far { transform: translate3d(0, calc(var(--hp, 0) * -18vh), 0); will-change: transform; }
-.bokeh-near { transform: translate3d(0, calc(var(--hp, 0) * -45vh), 0); will-change: transform; }
+.bokeh-far { will-change: transform; }
+.bokeh-near { will-change: transform; }
 .bokeh-dot {
   position: absolute; border-radius: 9999px; filter: blur(6px); will-change: transform;
   background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.07) 50%, rgba(91, 184, 245, 0.04) 75%, transparent 80%);
@@ -534,7 +527,8 @@ h1, h2, h3 { font-family: var(--font-display); }
 }
 
 
-/* First-load splash: a navy overlay that flies the plane along the route, spells the name, fills a bar, then lifts away. */
+/* First-load splash: a navy sky with drifting clouds and bokeh. The plane flies the route and lands with a spark burst,
+   the name pops in letter by letter, a flight status line and a live percent run, then the overlay lifts away. */
 .splash { display: none; }
 .splash-on .splash {
   position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -543,6 +537,13 @@ h1, h2, h3 { font-family: var(--font-display); }
 .splash[data-leaving="true"] { animation: splash-lift 0.85s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
 @keyframes splash-lift { to { transform: translateY(-100%); } }
 .splash-stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+
+/* clouds drift across the sky */
+.splash-clouds { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.splash-cloud { position: absolute; left: 0; border-radius: 9999px; background: radial-gradient(closest-side, #ffffff, rgba(255, 255, 255, 0)); filter: blur(14px); animation: splash-cloud linear infinite; }
+@keyframes splash-cloud { from { translate: -60vw 0; } to { translate: 130vw 0; } }
+
+/* the route the plane flies */
 .splash-route { position: relative; width: 600px; height: 300px; flex-shrink: 0; }
 @media (max-width: 640px) { .splash-route { transform: scale(0.6); margin: -60px 0; } }
 .splash-trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -557,24 +558,60 @@ h1, h2, h3 { font-family: var(--font-display); }
   animation: splash-fly 2s cubic-bezier(0.5, 0, 0.3, 1) 0.15s both;
 }
 @keyframes splash-fly { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 100% { offset-distance: 100%; opacity: 1; } }
-.splash-name { display: flex; margin-top: 0.5rem; font-family: var(--font-display); font-size: clamp(2.25rem, 7vw, 4.5rem); font-weight: 600; letter-spacing: -0.02em; perspective: 600px; }
+
+/* sparks burst from the landing point (route coordinates 600, 30) as the plane arrives */
+.splash-burst { position: absolute; left: 600px; top: 30px; width: 0; height: 0; }
+.splash-burst span {
+  position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 9999px;
+  background: #bfe4ff; box-shadow: 0 0 8px #5bb8f5; opacity: 0; animation: splash-spark 0.9s ease-out 2.15s forwards;
+}
+@keyframes splash-spark { 0% { opacity: 1; transform: translate(0, 0) scale(1.2); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); } }
+
+/* the name pops in letter by letter, then each letter glows once */
+.splash-name { display: flex; margin-top: 0.5rem; font-family: var(--font-display); font-size: clamp(2.25rem, 7vw, 4.5rem); font-weight: 600; letter-spacing: -0.02em; }
 .splash-name span {
-  display: inline-block; opacity: 0; transform: translateY(40px) rotateX(-80deg);
-  animation: splash-letter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--i) * 55ms + 700ms);
+  display: inline-block; opacity: 0;
+  animation: splash-pop 0.75s cubic-bezier(0.3, 1.5, 0.5, 1) forwards, splash-glow 1.2s ease-in-out forwards;
+  animation-delay: calc(var(--i) * 60ms + 450ms), calc(var(--i) * 60ms + 1250ms);
 }
 .splash-name span:nth-child(n+6) { color: #7cc8fb; }
-@keyframes splash-letter { to { opacity: 1; transform: none; } }
+@keyframes splash-pop {
+  0% { opacity: 0; transform: translateY(70px) rotate(-25deg) scale(0.5); }
+  55% { opacity: 1; transform: translateY(-10px) rotate(5deg) scale(1.08); }
+  80% { transform: translateY(2px) rotate(-1deg) scale(0.98); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes splash-glow { 0%, 100% { text-shadow: 0 0 0 transparent; } 45% { text-shadow: 0 0 24px rgba(91, 184, 245, 0.9); } }
+
 .splash-tag {
   margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
   color: rgba(255, 255, 255, 0.7); opacity: 0; animation: splash-fade 0.8s ease-out 1.5s forwards;
 }
 @keyframes splash-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* the bar fills with the percent counter */
 .splash-bar { margin-top: 2rem; width: 220px; height: 2px; border-radius: 9999px; background: rgba(91, 184, 245, 0.2); overflow: hidden; }
 .splash-bar span {
   display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left;
-  background: linear-gradient(90deg, #1b4189, #5bb8f5, #fff); animation: splash-bar 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+  background: linear-gradient(90deg, #1b4189, #5bb8f5, #fff); animation: splash-bar 2.3s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
 }
 @keyframes splash-bar { to { transform: scaleX(1); } }
+
+/* flight status line on the left, live percent on the right */
+.splash-meta {
+  display: flex; justify-content: space-between; align-items: center; width: 220px; margin-top: 0.6rem;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65);
+}
+.splash-status { position: relative; height: 1.2em; }
+.splash-status span { position: absolute; left: 0; white-space: nowrap; opacity: 0; animation: splash-phase var(--len) ease-in-out var(--at) both; }
+@keyframes splash-phase {
+  0% { opacity: 0; transform: translateY(6px); }
+  12% { opacity: 1; transform: none; }
+  88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+.splash-pct { color: #7cc8fb; font-variant-numeric: tabular-nums; }
+
 .splash-skip {
   position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 1; padding: 0.4rem 0.9rem; border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.25); background: transparent; color: rgba(255, 255, 255, 0.6);
