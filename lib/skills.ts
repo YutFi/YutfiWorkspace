@@ -25,7 +25,6 @@ export const shortName: Record<string, string> = {
   "a380-kit-tracker": "A380 Tracker",
   "short-shipment-tracker": "Short Shipment",
   "shopfloor-layout": "Shopfloor Layout",
-  "internship-presentation": "Presentation",
 };
 
 export interface SkillGroup {
