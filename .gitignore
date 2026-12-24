@@ -4,3 +4,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .env*
+
+# Private SharePoint links (backup folder and reports). Never commit.
+data/links.local.json

@@ -1,4 +1,4 @@
-import { ArrowDown, Plane } from "lucide-react";
+import { ArrowDown, FileText, Plane } from "lucide-react";
 import CountUp from "./CountUp";
 import HudReadout from "./HudReadout";
 import TodayReadout from "./TodayReadout";
@@ -40,7 +40,7 @@ function Dial({ stat }: { stat: HeroStat }) {
   );
 }
 
-export default function Hero({ stats }: { stats: HeroStat[] }) {
+export default function Hero({ stats, reports = [] }: { stats: HeroStat[]; reports?: { label: string; url: string }[] }) {
   return (
     <section
       id="home"
@@ -137,6 +137,27 @@ export default function Hero({ stats }: { stats: HeroStat[] }) {
           </a>
           <HudReadout />
         </div>
+
+        {reports.length > 0 && (
+          <div className="fade-up mt-10 [animation-delay:500ms]">
+            <p className="text-xs uppercase tracking-[0.2em] text-white/60">Reports</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {reports.map((r) => (
+                <a
+                  key={r.url}
+                  href={r.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Open ${r.label} report`}
+                  className="inline-flex items-center gap-2 rounded-md border border-sky-accent/40 bg-white/5 px-3 py-2 text-sm text-white transition duration-200 hover:-translate-y-0.5 hover:border-sky-accent hover:bg-sky-accent/20"
+                >
+                  <FileText className="h-4 w-4 text-sky-accent" aria-hidden />
+                  {r.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
