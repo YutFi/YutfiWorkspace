@@ -258,6 +258,8 @@ interface LocalOverride {
 interface LocalLinks {
   /** Link to the backup folder that holds all project files (opened in a new tab). */
   backupUrl?: string;
+  /** Flow links shown above the reports on the hero card. */
+  flows?: { label: string; url: string }[];
   /** Report documents shown as buttons on the hero card. */
   reports?: { label: string; url: string }[];
 }
@@ -318,6 +320,11 @@ export function officeOpenUri(winPath: string): string | undefined {
 export function getBackupUrl(): string | undefined {
   const url = loadLinks().backupUrl?.trim();
   return url ? url : undefined;
+}
+
+/** Runs at build time only (server side). Empty when no flows are set in data/links.json. */
+export function getFlows(): { label: string; url: string }[] {
+  return (loadLinks().flows ?? []).filter((r) => r.label && r.url);
 }
 
 /** Runs at build time only (server side). Empty when no reports are set in data/links.json. */
