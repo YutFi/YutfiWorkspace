@@ -7,6 +7,7 @@ import TypedHeadline from "./TypedHeadline";
 import HeroSlideshow from "./HeroSlideshow";
 import PointerSpotlight from "./PointerSpotlight";
 import HeroProgress from "./HeroProgress";
+import Bokeh from "./Bokeh";
 import { heroImages } from "@/lib/heroImages";
 
 export interface HeroStat {
@@ -63,6 +64,8 @@ export default function Hero({
       <div className="hero-bg absolute inset-0">
         <HeroSlideshow images={heroImages} />
       </div>
+      {/* soft out-of-focus light discs, far layer behind the text */}
+      <Bokeh layer="far" />
 
       {/* holiday colour wash (empty on ordinary weeks) */}
       <HolidayTint />
@@ -121,6 +124,9 @@ export default function Hero({
       <span aria-hidden className="hud-corner right-5 top-20 border-r border-t" />
       <span aria-hidden className="hud-corner bottom-5 left-5 border-b border-l" />
       <span aria-hidden className="hud-corner bottom-5 right-5 border-b border-r" />
+
+      {/* near layer: discs drift in front of the photo and move more on scroll */}
+      <Bokeh layer="near" />
 
       <div className="relative flex flex-1 items-center">
       <div className="hero-depth relative mx-auto w-full max-w-6xl px-5 py-20 sm:py-24">
