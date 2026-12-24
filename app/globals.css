@@ -474,3 +474,41 @@ h1, h2, h3 { font-family: var(--font-display); }
   /* 10. Project cards glow in the sky accent colour on hover */
   .project-card:hover { box-shadow: 0 24px 48px -20px rgba(91, 184, 245, 0.5); }
 }
+
+/* ---------- full-page cover: scroll-linked depth ---------- */
+/* components/HeroProgress.tsx sets --hp on #home: 0 while the cover fills the screen, 1 once it has scrolled away. */
+.hero-bg {
+  transform: translate3d(0, calc(var(--hp, 0) * 22vh), 0) scale(calc(1 + var(--hp, 0) * 0.12));
+  will-change: transform;
+}
+.hero-depth {
+  opacity: calc(1 - var(--hp, 0) * 1.6);
+  transform: translate3d(0, calc(var(--hp, 0) * -14vh), 0) scale(calc(1 - var(--hp, 0) * 0.06));
+  filter: blur(calc(var(--hp, 0) * 8px));
+  will-change: transform, opacity, filter;
+}
+/* scroll cue sits in the light wave strip at the bottom of the cover, so it never covers the content */
+.hero-cue { color: #1b4189; opacity: calc(1 - var(--hp, 0) * 5); }
+.hero-cue-track { border-color: rgba(27, 65, 137, 0.45); }
+.dark .hero-cue { color: #cfe6ff; }
+.dark .hero-cue-track { border-color: rgba(124, 200, 251, 0.5); }
+
+/* the dot inside the scroll cue slides down the track, then starts again */
+@keyframes scroll-dot {
+  0% { translate: 0 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { translate: 0 12px; opacity: 1; }
+  100% { translate: 0 12px; opacity: 0; }
+}
+.scroll-dot { animation: scroll-dot 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+
+/* the wave edge drifts one full period (half of the doubled SVG) and repeats without a seam */
+@keyframes wave-drift { to { transform: translateX(-50%); } }
+.hero-wave svg { animation: wave-drift 9s linear infinite; }
+.hero-wave path { fill: #f7fafe; }
+.dark .hero-wave path { fill: #060f24; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg, .hero-depth { transform: none; filter: none; opacity: 1; will-change: auto; }
+  .scroll-dot, .hero-wave svg { animation: none; }
+}
