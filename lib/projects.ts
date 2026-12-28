@@ -38,8 +38,6 @@ export interface Project {
   path: string;
   /** Optional: several named places (each gets its own Copy path button). Replaces `path` on the card. */
   locations?: { label: string; file?: string; path: string }[];
-  /** Optional: more files listed in the popup below the main path. The card is not affected. */
-  extraFiles?: { label: string; file: string; root: RootKey; path: string }[];
 }
 
 // Titles and descriptions are summarised from the Drive "Summary Project Logs".
@@ -71,13 +69,14 @@ export const projects: Project[] = [
         label: "Power BI dashboard",
         url: "https://app.high.powerbigov.us/groups/d6fea8e4-4daa-4150-bd97-068c8ef4bb59/reports/e6ca6a77-5708-4172-a4d3-e3b8dda28e4f/a7f4af6f4bd5558ae745?ctid=7a18110d-ef9b-4274-acef-e62ab0fe28ed&experience=power-bi",
       },
+      {
+        label: "SPA Converter Macros",
+        url: "https://rtxusers-my.sharepoint.us/:x:/r/personal/e10910532_adxuser_com/Documents/Project%20Data/ARIFF%20Works/Spare_Parts_Analytics/SPA_Converter/SPA_Converter_Latest.xlsm?d=w6b162181c20744e0b67c6a5e752a79b9&csf=1&web=1&e=ZqK8g2",
+      },
     ],
     status: "Completed but open for issue",
     root: "onedrive",
     path: "Spare_Parts_Analytics",
-    extraFiles: [
-      { label: "Copy converter macros path", file: "SPA_Converter_Latest.xlsm", root: "network", path: "Projects\\Logbook_Material_Master" },
-    ],
   },
   {
     id: "skill-matrix",
@@ -256,7 +255,7 @@ export const projects: Project[] = [
 
 interface LocalOverride {
   roots?: Partial<Record<RootKey, string>>;
-  projects?: Record<string, { root?: RootKey; path?: string; locations?: string[]; extraFiles?: string[] }>;
+  projects?: Record<string, { root?: RootKey; path?: string; locations?: string[] }>;
 }
 
 /** SharePoint links (backup folder and reports), read from data/links.json. */
@@ -290,7 +289,6 @@ function loadOverride(): LocalOverride {
 export interface ResolvedProject extends Project {
   fullPath: string;
   resolvedLocations?: { label: string; file?: string; fullPath: string }[];
-  resolvedExtraFiles?: { label: string; fullPath: string }[];
   /** Full path of the card's main file (first location with a file name), else the project folder. */
   primaryPath: string;
   /** Office link that opens primaryPath in Excel, PowerPoint or Word. Undefined for other file types. */
@@ -358,12 +356,8 @@ export function getProjects(): ResolvedProject[] {
         ? join(root, o?.locations?.[i] ?? l.path, l.file)
         : join(root, o?.locations?.[i] ?? l.path),
     }));
-    const resolvedExtraFiles = p.extraFiles?.map((f, i) => ({
-      label: f.label,
-      fullPath: join(f.root, o?.extraFiles?.[i] ?? f.path, f.file),
-    }));
     const primary = resolvedLocations?.find((l) => l.file);
     const primaryPath = primary?.fullPath ?? fullPath;
-    return { ...p, fullPath, resolvedLocations, resolvedExtraFiles, primaryPath, openUri: primary ? officeOpenUri(primary.fullPath) : undefined };
+    return { ...p, fullPath, resolvedLocations, primaryPath, openUri: primary ? officeOpenUri(primary.fullPath) : undefined };
   });
 }
