@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Plane } from "lucide-react";
 import Bokeh from "./Bokeh";
+import { site } from "@/lib/config";
 
-const NAME = "YutfiWorkspace";
+const NAME = "OpsWorkspace";
 const SEEN_KEY = "yw-splash";
 const LIFT_AT = 2900;
 const LIFT_TIME = 850;
@@ -136,7 +137,10 @@ export default function Splash() {
         </p>
         <span className="sr-only">{NAME}</span>
         <p className="splash-tag" aria-hidden>
-          My Project Workspace
+          Ops Project Workspace
+        </p>
+        <p className="splash-tag" aria-hidden>
+          by {site.author}
         </p>
         <div className="splash-bar" aria-hidden>
           <span />

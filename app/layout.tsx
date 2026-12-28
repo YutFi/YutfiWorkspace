@@ -5,7 +5,7 @@ import "./globals.css";
 const heading = Space_Grotesk({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "YutfiWorkspace | My Project Workspace",
+  title: "OpsWorkspace | Ops Project Workspace",
   description: "A collection of my projects, development work and technical explorations.",
 };
 

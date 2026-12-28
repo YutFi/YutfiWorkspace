@@ -38,7 +38,7 @@ function useActiveHoliday(): Holiday | undefined {
   return holiday;
 }
 
-/** Small holiday icon that sits in front of the hero's "YutfiWorkspace" line. Empty on ordinary weeks. */
+/** Small holiday icon that sits in front of the hero's "OpsWorkspace" line. Empty on ordinary weeks. */
 export function HolidayIcon() {
   const holiday = useActiveHoliday();
   if (!holiday) return null;

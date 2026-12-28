@@ -1,4 +1,4 @@
-# YutfiWorkspace
+# OpsWorkspace
 
 A simple portfolio of my projects, with a button that opens each project's files.
 Next.js + TypeScript + Tailwind CSS + Lucide icons. Static site, no database, no login, no paid services.
