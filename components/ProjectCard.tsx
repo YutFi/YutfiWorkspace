@@ -158,7 +158,7 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
   }, [open]);
 
   return (
-    <article className="project-card group relative flex flex-col overflow-hidden rounded-xl border border-navy-900/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-sky-accent hover:shadow-xl">
+    <article className="project-card group relative flex h-full flex-col overflow-hidden rounded-xl border border-navy-900/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-sky-accent hover:shadow-xl">
       <span className="card-accent" aria-hidden />
 
       <div className="flex items-start justify-between gap-3">
@@ -168,7 +168,7 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
         {project.status && <StatusBadge status={project.status} />}
       </div>
 
-      {/* Collapsed essentials: fixed heights keep every card the same size */}
+      {/* Collapsed essentials: fixed heights keep the text lined up; the grid makes every card the same size */}
       <p className="mt-4 truncate text-xs font-medium uppercase tracking-wider text-sky-600">{project.category}</p>
       <h3 className="mt-1 line-clamp-2 min-h-[3.5rem] text-lg font-semibold leading-7 text-navy-900">{project.title}</h3>
       <p className="mt-1 line-clamp-2 min-h-[2.8rem] text-sm leading-[1.4rem] text-ink/75">{project.summary}</p>
@@ -187,15 +187,18 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
         (l) => l.cardButton && <CardCopyButton key={l.label} path={l.fullPath} label={l.cardButton} />,
       )}
 
-      <button
-        type="button"
-        onClick={openModal}
-        aria-haspopup="dialog"
-        className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-md border border-navy-900/20 px-4 py-2.5 text-sm font-semibold text-navy-800 transition duration-200 hover:border-sky-accent hover:bg-sky-soft active:scale-[0.98]"
-      >
-        Show details
-        <Maximize2 className="h-4 w-4" aria-hidden />
-      </button>
+      {/* pinned to the bottom, so it lines up across cards with fewer file buttons */}
+      <div className="mt-auto pt-2">
+        <button
+          type="button"
+          onClick={openModal}
+          aria-haspopup="dialog"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-navy-900/20 px-4 py-2.5 text-sm font-semibold text-navy-800 transition duration-200 hover:border-sky-accent hover:bg-sky-soft active:scale-[0.98]"
+        >
+          Show details
+          <Maximize2 className="h-4 w-4" aria-hidden />
+        </button>
+      </div>
 
       {/* Pop-up with all the details */}
       <dialog
