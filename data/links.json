@@ -3,7 +3,11 @@
   "flows": [
     {
       "label": "Power Automate: SPA flow",
-      "url": "https://make.high.powerautomate.us/environments/Default-7a18110d-ef9b-4274-acef-e62ab0fe28ed/flows/shared/b70d6063-ba3b1-476b-a708-e6e48c2cf10f/details"
+      "url": "https://make.high.powerautomate.us/environments/Default-7a18110d-ef9b-4274-acef-e62ab0fe28ed/flows/2527eb86-dd28-444d-ad98-006fa0ba2b83/details"
+    },
+    {
+      "label": "SPA Auto Refresh Flow Guide",
+      "url": "https://rtxusers-my.sharepoint.us/:w:/r/personal/e10910532_adxuser_com/Documents/Project%20Data/ARIFF%20Works/Spare_Parts_Analytics/Report/SPA%20Auto%20Refresh%20Flow%20Guide.docx?d=wd2588eab82164accab1e70e67e6f1538&csf=1&web=1&e=zptM8Z"
     }
   ],
   "reports": [
