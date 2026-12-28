@@ -188,7 +188,6 @@ export const projects: Project[] = [
         file: "OpsCellBoardMacros.xlsm",
         path: "Projects\\OpsCellBoardMacros_kit",
       },
-      { label: "Slide template", file: "OperationBoard_Template.pptx", path: "Projects" },
       { label: "Index file", file: "index", path: "Projects\\OpsCellBoardMacros_kit" },
       // A folder has no Office-style link to open it, so this copies the path.
       { label: "PowerPoint slides", path: "Projects\\OpsCellBoardMacros_kit\\PowerPoint", cardButton: "PowerPoint" },
