@@ -12,6 +12,7 @@ export const roots: Record<RootKey, string> = {
 };
 
 export const site = {
-  name: "YutfiWorkspace",
+  name: "OpsWorkspace",
+  author: "Yutfi",
   github: "https://github.com/YutFi",
 };

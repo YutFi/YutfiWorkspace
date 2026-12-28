@@ -32,7 +32,7 @@ export default function About() {
 
         <Reveal className="mt-8 max-w-3xl">
           <p className="leading-relaxed text-ink/80">
-            YutfiWorkspace is my personal index of project work from an Operations Automation and Analytics
+            OpsWorkspace is my personal index of project work from an Operations Automation and Analytics
             internship in aerospace. Most of it starts the same way: a manual spreadsheet routine that eats
             time every day. Each project turns one of those routines into a tool, a dashboard or a board that
             does the work in a click, and this page keeps track of what each one does and where its files live.

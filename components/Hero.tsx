@@ -4,6 +4,7 @@ import HudReadout from "./HudReadout";
 import TodayReadout from "./TodayReadout";
 import { HolidayIcon, HolidayTint, Snowfall } from "./HolidayTheme";
 import TypedHeadline from "./TypedHeadline";
+import { site } from "@/lib/config";
 import HeroSlideshow from "./HeroSlideshow";
 import PointerSpotlight from "./PointerSpotlight";
 import HeroProgress from "./HeroProgress";
@@ -131,12 +132,13 @@ export default function Hero({
       <div className="relative flex flex-1 items-center">
       <div className="hero-depth relative mx-auto w-full max-w-6xl px-5 py-20 sm:py-24">
         <div className="fade-up flex flex-wrap items-start justify-between gap-6">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-sky-accent"><HolidayIcon />YutfiWorkspace</p>
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-sky-accent"><HolidayIcon />OpsWorkspace</p>
           <TodayReadout />
         </div>
         <h1 className="fade-up mt-4 text-4xl font-semibold tracking-tight sm:text-6xl [animation-delay:100ms]">
-          <span className="text-shimmer"><TypedHeadline text="My Project Workspace" /></span>
+          <span className="text-shimmer"><TypedHeadline text="Ops Project Workspace" /></span>
         </h1>
+        <p className="fade-up mt-2 text-sm text-white/60 [animation-delay:150ms]">by {site.author}</p>
         <p className="fade-up mt-5 max-w-2xl text-lg text-white/75 [animation-delay:200ms]">
           A collection of my projects, development work and technical explorations.
         </p>
