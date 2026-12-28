@@ -70,7 +70,7 @@ export const projects: Project[] = [
         url: "https://app.high.powerbigov.us/groups/d6fea8e4-4daa-4150-bd97-068c8ef4bb59/reports/e6ca6a77-5708-4172-a4d3-e3b8dda28e4f/a7f4af6f4bd5558ae745?ctid=7a18110d-ef9b-4274-acef-e62ab0fe28ed&experience=power-bi",
       },
     ],
-    status: "Ongoing",
+    status: "Completed but open for issue",
     root: "onedrive",
     path: "Spare_Parts_Analytics",
   },
