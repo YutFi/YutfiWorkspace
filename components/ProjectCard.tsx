@@ -49,6 +49,38 @@ function CardCopyButton({ path, label }: { path: string; label: string }) {
   );
 }
 
+/**
+ * In the pop-up: the path links to its folder. Browsers block file:// links unless IT allows
+ * them for the site, so a click also copies the folder path to paste into File Explorer.
+ */
+function FolderLink({ path, folder }: { path: string; folder: { path: string; url: string } }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    await copyText(folder.path);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 8000);
+  }
+
+  return (
+    <>
+      <a
+        href={folder.url}
+        onClick={copy}
+        title={`Open folder: ${folder.path}`}
+        className="mt-2 block break-all rounded bg-slate-50 px-2 py-1.5 font-mono text-[11px] text-sky-700 underline underline-offset-2 hover:bg-sky-soft"
+      >
+        {path}
+      </a>
+      <p aria-live="polite" className="mt-1 text-xs text-slate-500">
+        {copied
+          ? "Folder path copied. If nothing opened, press Win+E, click the address bar, paste and press Enter."
+          : "Click the path to open or copy its folder."}
+      </p>
+    </>
+  );
+}
+
 /** On the card: an Open file link (Office files) plus a Copy path fallback. */
 function CardFileActions({ path, openUri }: { path: string; openUri?: string }) {
   const [copied, setCopied] = useState(false);
@@ -286,9 +318,13 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
                         File name: <span className="font-mono text-slate-700">{loc.file}</span>
                       </p>
                     )}
-                    <p className="mt-2 break-all rounded bg-slate-50 px-2 py-1.5 font-mono text-[11px] text-slate-500">
-                      {loc.fullPath}
-                    </p>
+                    {loc.folder ? (
+                      <FolderLink path={loc.fullPath} folder={loc.folder} />
+                    ) : (
+                      <p className="mt-2 break-all rounded bg-slate-50 px-2 py-1.5 font-mono text-[11px] text-slate-500">
+                        {loc.fullPath}
+                      </p>
+                    )}
                     <CopyPath path={loc.fullPath} label="Copy path" />
                   </div>
                 ))}
