@@ -281,7 +281,8 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
                   <a
                     key={l.url}
                     href={l.url}
-                    target="_blank"
+                    // Office links (ms-excel:) hand off to the desktop app, so no empty tab.
+                    target={l.url.startsWith("http") ? "_blank" : undefined}
                     rel="noopener noreferrer"
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-navy-900/20 px-3 py-2.5 text-sm font-semibold text-navy-800 transition duration-200 hover:border-sky-accent hover:bg-sky-soft active:scale-[0.98]"
                   >
