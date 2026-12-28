@@ -38,7 +38,8 @@ export interface Project {
   path: string;
   /** Optional: several named places (each gets its own Copy path button). Replaces `path` on the card. */
   /** `cardButton`: also show a button with this text on the card that copies that file's path. */
-  locations?: { label: string; file?: string; path: string; cardButton?: string }[];
+  /** `openFolder`: in the pop-up, the path is a link to its folder. */
+  locations?: { label: string; file?: string; path: string; cardButton?: string; openFolder?: boolean }[];
 }
 
 // Titles and descriptions are summarised from the Drive "Summary Project Logs".
@@ -187,10 +188,11 @@ export const projects: Project[] = [
         label: "Macros for data capture & control for index (TV)",
         file: "OpsCellBoardMacros.xlsm",
         path: "Projects\\OpsCellBoardMacros_kit",
+        openFolder: true,
       },
       { label: "Index file", file: "index", path: "Projects\\OpsCellBoardMacros_kit" },
       // A folder has no Office-style link to open it, so this copies the path.
-      { label: "PowerPoint slides", path: "Projects\\OpsCellBoardMacros_kit\\PowerPoint", cardButton: "PowerPoint" },
+      { label: "PowerPoint slides", path: "Projects\\OpsCellBoardMacros_kit\\PowerPoint", cardButton: "PowerPoint", openFolder: true },
     ],
   },
   {
@@ -296,7 +298,7 @@ function loadOverride(): LocalOverride {
 
 export interface ResolvedProject extends Project {
   fullPath: string;
-  resolvedLocations?: { label: string; file?: string; fullPath: string; cardButton?: string }[];
+  resolvedLocations?: { label: string; file?: string; fullPath: string; cardButton?: string; folder?: { path: string; url: string } }[];
   /** Full path of the card's main file (first location with a file name), else the project folder. */
   primaryPath: string;
   /** Office link that opens primaryPath in Excel, PowerPoint or Word. Undefined for other file types. */
@@ -356,15 +358,17 @@ export function getProjects(): ResolvedProject[] {
     const o = override.projects?.[p.id];
     const root = o?.root ?? p.root;
     const fullPath = join(root, o?.path ?? p.path);
-    const resolvedLocations = p.locations?.map((l, i) => ({
-      label: l.label,
-      file: l.file,
-      cardButton: l.cardButton,
-      // With a file name, copy the full file path (folder + file). Without one, copy the folder.
-      fullPath: l.file
-        ? join(root, o?.locations?.[i] ?? l.path, l.file)
-        : join(root, o?.locations?.[i] ?? l.path),
-    }));
+    const resolvedLocations = p.locations?.map((l, i) => {
+      const dir = join(root, o?.locations?.[i] ?? l.path);
+      return {
+        label: l.label,
+        file: l.file,
+        cardButton: l.cardButton,
+        // With a file name, copy the full file path (folder + file). Without one, copy the folder.
+        fullPath: l.file ? join(root, o?.locations?.[i] ?? l.path, l.file) : dir,
+        folder: l.openFolder ? { path: dir, url: toFileUrl(dir) } : undefined,
+      };
+    });
     const primary = resolvedLocations?.find((l) => l.file);
     const primaryPath = primary?.fullPath ?? fullPath;
     return { ...p, fullPath, resolvedLocations, primaryPath, openUri: primary ? officeOpenUri(primary.fullPath) : undefined };
