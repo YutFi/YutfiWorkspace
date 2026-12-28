@@ -38,6 +38,8 @@ export interface Project {
   path: string;
   /** Optional: several named places (each gets its own Copy path button). Replaces `path` on the card. */
   locations?: { label: string; file?: string; path: string }[];
+  /** Optional: more files listed in the popup below the main path. The card is not affected. */
+  extraFiles?: { label: string; file: string; root: RootKey; path: string }[];
 }
 
 // Titles and descriptions are summarised from the Drive "Summary Project Logs".
@@ -73,6 +75,9 @@ export const projects: Project[] = [
     status: "Completed but open for issue",
     root: "onedrive",
     path: "Spare_Parts_Analytics",
+    extraFiles: [
+      { label: "Copy converter macros path", file: "SPA_Converter_Latest.xlsm", root: "network", path: "Projects\\Logbook_Material_Master" },
+    ],
   },
   {
     id: "skill-matrix",
@@ -251,7 +256,7 @@ export const projects: Project[] = [
 
 interface LocalOverride {
   roots?: Partial<Record<RootKey, string>>;
-  projects?: Record<string, { root?: RootKey; path?: string; locations?: string[] }>;
+  projects?: Record<string, { root?: RootKey; path?: string; locations?: string[]; extraFiles?: string[] }>;
 }
 
 /** SharePoint links (backup folder and reports), read from data/links.json. */
@@ -285,6 +290,7 @@ function loadOverride(): LocalOverride {
 export interface ResolvedProject extends Project {
   fullPath: string;
   resolvedLocations?: { label: string; file?: string; fullPath: string }[];
+  resolvedExtraFiles?: { label: string; fullPath: string }[];
   /** Full path of the card's main file (first location with a file name), else the project folder. */
   primaryPath: string;
   /** Office link that opens primaryPath in Excel, PowerPoint or Word. Undefined for other file types. */
@@ -352,8 +358,12 @@ export function getProjects(): ResolvedProject[] {
         ? join(root, o?.locations?.[i] ?? l.path, l.file)
         : join(root, o?.locations?.[i] ?? l.path),
     }));
+    const resolvedExtraFiles = p.extraFiles?.map((f, i) => ({
+      label: f.label,
+      fullPath: join(f.root, o?.extraFiles?.[i] ?? f.path, f.file),
+    }));
     const primary = resolvedLocations?.find((l) => l.file);
     const primaryPath = primary?.fullPath ?? fullPath;
-    return { ...p, fullPath, resolvedLocations, primaryPath, openUri: primary ? officeOpenUri(primary.fullPath) : undefined };
+    return { ...p, fullPath, resolvedLocations, resolvedExtraFiles, primaryPath, openUri: primary ? officeOpenUri(primary.fullPath) : undefined };
   });
 }

@@ -272,6 +272,14 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
                   {project.fullPath}
                 </p>
                 <CopyPath path={project.fullPath} />
+                {project.resolvedExtraFiles?.map((f) => (
+                  <div key={f.fullPath}>
+                    <p className="mt-2 break-all rounded bg-slate-50 px-2 py-1.5 font-mono text-[11px] text-slate-500" title="File path">
+                      {f.fullPath}
+                    </p>
+                    <CopyPath path={f.fullPath} label={f.label} />
+                  </div>
+                ))}
               </>
             )}
 
