@@ -1,4 +1,4 @@
-import { ArrowDown, FileText, Plane, Workflow } from "lucide-react";
+import { ArrowDown, FileText, Plane, Workflow, type LucideIcon } from "lucide-react";
 import CountUp from "./CountUp";
 import HudReadout from "./HudReadout";
 import TodayReadout from "./TodayReadout";
@@ -39,6 +39,41 @@ function Dial({ stat }: { stat: HeroStat }) {
         </span>
       </div>
       <span className="max-w-[6rem] text-xs uppercase leading-snug tracking-wider text-white/60">{stat.label}</span>
+    </div>
+  );
+}
+
+/** Link cards on one shared grid, so every card in every group has the same width and height. */
+function HeroLinks({
+  title,
+  links,
+  Icon,
+  suffix = "",
+}: {
+  title: string;
+  links: { label: string; url: string }[];
+  Icon: LucideIcon;
+  suffix?: string;
+}) {
+  if (links.length === 0) return null;
+  return (
+    <div className="fade-up mt-10 [animation-delay:500ms]">
+      <p className="text-xs uppercase tracking-[0.2em] text-white/60">{title}</p>
+      <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
+        {links.map((l) => (
+          <a
+            key={l.url}
+            href={l.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Open ${l.label}${suffix}`}
+            className="flex h-14 items-center gap-2 rounded-md border border-sky-accent/40 bg-white/5 px-3 text-sm leading-tight text-white transition duration-200 hover:-translate-y-0.5 hover:border-sky-accent hover:bg-sky-accent/20"
+          >
+            <Icon className="h-4 w-4 shrink-0 text-sky-accent" aria-hidden />
+            {l.label}
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
@@ -159,47 +194,8 @@ export default function Hero({
           <HudReadout />
         </div>
 
-        {flows.length > 0 && (
-          <div className="fade-up mt-10 [animation-delay:500ms]">
-            <p className="text-xs uppercase tracking-[0.2em] text-white/60">Flows</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {flows.map((f) => (
-                <a
-                  key={f.url}
-                  href={f.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={`Open ${f.label}`}
-                  className="inline-flex items-center gap-2 rounded-md border border-sky-accent/40 bg-white/5 px-3 py-2 text-sm text-white transition duration-200 hover:-translate-y-0.5 hover:border-sky-accent hover:bg-sky-accent/20"
-                >
-                  <Workflow className="h-4 w-4 text-sky-accent" aria-hidden />
-                  {f.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {reports.length > 0 && (
-          <div className="fade-up mt-10 [animation-delay:500ms]">
-            <p className="text-xs uppercase tracking-[0.2em] text-white/60">Reports</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {reports.map((r) => (
-                <a
-                  key={r.url}
-                  href={r.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={`Open ${r.label} report`}
-                  className="inline-flex items-center gap-2 rounded-md border border-sky-accent/40 bg-white/5 px-3 py-2 text-sm text-white transition duration-200 hover:-translate-y-0.5 hover:border-sky-accent hover:bg-sky-accent/20"
-                >
-                  <FileText className="h-4 w-4 text-sky-accent" aria-hidden />
-                  {r.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
+        <HeroLinks title="Flows" links={flows} Icon={Workflow} />
+        <HeroLinks title="Reports" links={reports} Icon={FileText} suffix=" report" />
       </div>
       </div>
 
