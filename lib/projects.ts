@@ -71,7 +71,7 @@ export const projects: Project[] = [
       },
       {
         label: "SPA Converter Macros",
-        url: "https://rtxusers-my.sharepoint.us/:x:/r/personal/e10910532_adxuser_com/Documents/Project%20Data/ARIFF%20Works/Spare_Parts_Analytics/SPA_Converter/SPA_Converter_Latest.xlsm?d=w6b162181c20744e0b67c6a5e752a79b9&csf=1&web=1&e=ZqK8g2",
+        url: "ms-excel:ofe|u|file:///S:/Material/Mat_Internal/Reporting%20Husna/1.%20Logbook%20Material%20Master/SPA_Converter_Latest.xlsm",
       },
     ],
     status: "Completed but open for issue",
