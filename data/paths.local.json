@@ -6,10 +6,7 @@
   "projects": {
     "spare-parts-analytics": {
       "root": "onedrive",
-      "path": "Spare_Parts_Analytics",
-      "extraFiles": [
-        "Material\\Mat_Internal\\Reporting Husna\\1. Logbook Material Master"
-      ]
+      "path": "Spare_Parts_Analytics"
     },
     "skill-matrix": {
       "root": "network",
