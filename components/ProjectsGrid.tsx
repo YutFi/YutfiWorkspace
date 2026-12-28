@@ -155,10 +155,10 @@ export default function ProjectsGrid({ projects }: { projects: ResolvedProject[]
           No project matches that search. <button type="button" onClick={clear} className="font-semibold text-navy-800 underline">Show all projects</button>
         </div>
       ) : (
-        <div className="mt-6 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((p, i) => (
             <div key={p.id} id={p.id} className="scroll-mt-24 rounded-xl">
-              <Reveal delay={(i % 3) * 110}>
+              <Reveal delay={(i % 3) * 110} className="h-full">
                 <ProjectCard project={p} />
               </Reveal>
             </div>
