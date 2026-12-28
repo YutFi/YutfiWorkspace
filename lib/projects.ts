@@ -37,7 +37,8 @@ export interface Project {
   /** Path relative to the root. Use "\\" separators. */
   path: string;
   /** Optional: several named places (each gets its own Copy path button). Replaces `path` on the card. */
-  locations?: { label: string; file?: string; path: string }[];
+  /** `cardButton`: also show a button with this text on the card that copies that file's path. */
+  locations?: { label: string; file?: string; path: string; cardButton?: string }[];
 }
 
 // Titles and descriptions are summarised from the Drive "Summary Project Logs".
@@ -104,7 +105,13 @@ export const projects: Project[] = [
         file: "Skills_Matrix_Master.xlsm",
         path: "Projects\\Skill_Matrix\\Skill_Matrix_Master_Dashboard_Data",
       },
-      { label: "Dashboard", file: "Prototype 2 Skill Matrix.pbix", path: "Projects\\Skill_Matrix" },
+      {
+        label: "Dashboard",
+        file: "Prototype 2 Skill Matrix.pbix",
+        path: "Projects\\Skill_Matrix",
+        // Power BI files have no Office-style link to open them, so this copies the path.
+        cardButton: "Copy dashboard path",
+      },
     ],
   },
   {
@@ -288,7 +295,7 @@ function loadOverride(): LocalOverride {
 
 export interface ResolvedProject extends Project {
   fullPath: string;
-  resolvedLocations?: { label: string; file?: string; fullPath: string }[];
+  resolvedLocations?: { label: string; file?: string; fullPath: string; cardButton?: string }[];
   /** Full path of the card's main file (first location with a file name), else the project folder. */
   primaryPath: string;
   /** Office link that opens primaryPath in Excel, PowerPoint or Word. Undefined for other file types. */
@@ -351,6 +358,7 @@ export function getProjects(): ResolvedProject[] {
     const resolvedLocations = p.locations?.map((l, i) => ({
       label: l.label,
       file: l.file,
+      cardButton: l.cardButton,
       // With a file name, copy the full file path (folder + file). Without one, copy the folder.
       fullPath: l.file
         ? join(root, o?.locations?.[i] ?? l.path, l.file)
