@@ -28,6 +28,27 @@ async function copyText(text: string) {
   }
 }
 
+const cardButton = "inline-flex items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold transition duration-200 active:scale-[0.98]";
+const cardButtonOutline = "border border-navy-900/20 text-navy-800 hover:border-sky-accent hover:bg-sky-soft";
+
+/** On the card: a full-width button that copies one named file's path. */
+function CardCopyButton({ path, label }: { path: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    await copyText(path);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  }
+
+  return (
+    <button type="button" onClick={copy} title={path} className={`${cardButton} ${cardButtonOutline} mt-2 w-full`}>
+      {copied ? <Check className="h-4 w-4 text-sky-accent" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+      {copied ? "Copied! Paste in File Explorer" : label}
+    </button>
+  );
+}
+
 /** On the card: an Open file link (Office files) plus a Copy path fallback. */
 function CardFileActions({ path, openUri }: { path: string; openUri?: string }) {
   const [copied, setCopied] = useState(false);
@@ -38,7 +59,7 @@ function CardFileActions({ path, openUri }: { path: string; openUri?: string }) 
     setTimeout(() => setCopied(false), 2500);
   }
 
-  const base = "inline-flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold transition duration-200 active:scale-[0.98]";
+  const base = `${cardButton} flex-1`;
   return (
     <div className="mt-5 flex gap-2">
       {openUri && (
@@ -55,7 +76,7 @@ function CardFileActions({ path, openUri }: { path: string; openUri?: string }) 
         type="button"
         onClick={copy}
         title={path}
-        className={`${base} border border-navy-900/20 text-navy-800 hover:border-sky-accent hover:bg-sky-soft`}
+        className={`${base} ${cardButtonOutline}`}
       >
         {copied ? <Check className="h-4 w-4 text-sky-accent" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
         {copied ? "Copied!" : "Copy path"}
@@ -162,6 +183,9 @@ export default function ProjectCard({ project }: { project: ResolvedProject }) {
       </ul>
 
       <CardFileActions path={project.primaryPath} openUri={project.openUri} />
+      {project.resolvedLocations?.map(
+        (l) => l.cardButton && <CardCopyButton key={l.label} path={l.fullPath} label={l.cardButton} />,
+      )}
 
       <button
         type="button"
